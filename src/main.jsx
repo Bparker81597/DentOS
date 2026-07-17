@@ -10,10 +10,11 @@ const demoJourney = [
   ['chart', 'Tooth #30 selected'],
   ['chart', 'Imaging review'],
   ['profile', 'DentOS Copilot insight'],
-  ['profile', 'SmileLens patient explanation'],
+  ['smilelens', 'SmileLens patient explanation'],
   ['dashboard', 'ClaimAssist documentation draft'],
   ['patients', 'RecallFlow follow-up'],
   ['analytics', 'InsightHub performance view'],
+  ['portal', 'Patient portal preview'],
 ];
 
 const data = {
@@ -122,50 +123,65 @@ const data = {
   ],
   timeline: [
     {
+      year: '2022',
       date: 'March 2022',
       title: 'Routine cleaning completed',
       summary: 'No major concerns documented during hygiene visit.',
       provider: 'Hyg. Kelly',
+      type: 'Preventive hygiene',
+      attachments: ['Clinical note'],
       tooth: null,
       category: 'Hygiene',
       icon: 'cleaning_services',
       link: 'View hygiene note',
     },
     {
+      year: '2023',
       date: 'February 2023',
       title: 'Filling completed on tooth #18',
       summary: 'Existing chart entry updated after restorative treatment.',
       provider: 'Dr. Smith',
+      type: 'Restorative treatment',
+      attachments: ['Treatment note', 'Chart entry'],
       tooth: '#18',
       category: 'Treatment',
       icon: 'construction',
       link: 'Open treatment note',
     },
     {
+      year: '2024',
       date: 'January 2024',
       title: 'Patient reported sensitivity near tooth #30',
       summary: 'Patient-reported symptom documented during exam.',
       provider: 'Dr. Smith',
+      type: 'Patient concern',
+      attachments: ['Clinical note', 'Communication'],
       tooth: '#30',
       category: 'Patient concern',
       icon: 'chat_bubble',
       link: 'Open clinical note',
     },
     {
+      year: '2024',
       date: 'May 2024',
       title: 'Sensitivity mentioned again during hygiene visit',
       summary: 'Prior visit history suggests this area may be useful to review.',
       provider: 'Hyg. Kelly',
+      type: 'Hygiene visit',
+      attachments: ['Hygiene note', 'Imaging metadata'],
       tooth: '#30',
       category: 'Hygiene',
       icon: 'history',
       link: 'View hygiene note',
     },
     {
+      year: 'Current',
       date: 'Current Visit',
       title: 'Crown evaluation and imaging review planned',
       summary: 'Treatment options are being considered. Treatment is not finalized.',
       provider: 'Dr. Smith',
+      type: 'Crown evaluation',
+      attachments: ['Imaging', 'Draft treatment options', 'Insurance estimate'],
       tooth: '#30',
       category: 'Imaging',
       icon: 'image_search',
@@ -196,7 +212,7 @@ const navItems = [
   ['calendar_month', 'Schedule', 'dashboard'],
   ['dentistry', 'Clinical', 'chart'],
   ['image', 'Imaging', 'chart'],
-  ['assignment', 'Treatment Plans', 'profile'],
+  ['assignment', 'SmileLens', 'smilelens'],
   ['sync', 'RecallFlow', 'patients'],
   ['payments', 'ClaimAssist', 'dashboard'],
   ['analytics', 'InsightHub', 'analytics'],
@@ -269,10 +285,11 @@ function CopilotInsightCard({ compact = false, onOpenChart, onOpenTimeline }) {
   return (
     <article className={`copilot-card ${compact ? 'compact' : ''}`}>
       <div className="copilot-head">
-        <span className="round-icon"><Icon name="hub" /></span>
+        <span className="round-icon thinking"><Icon name="hub" /></span>
         <div>
           <small>Powered by Nova Intelligence</small>
           <h2>DentOS Copilot Insight</h2>
+          <em>Reviewing patient context</em>
         </div>
         <div className="copilot-state"><Badge tone="aqua">{status}</Badge><ConfidenceBadge /><ReviewRequiredBadge /></div>
       </div>
@@ -289,6 +306,7 @@ function CopilotInsightCard({ compact = false, onOpenChart, onOpenTimeline }) {
         <ScreenButton onClick={onOpenChart}><Icon name="image_search" />Review Imaging</ScreenButton>
         <ScreenButton onClick={onOpenTimeline}><Icon name="timeline" />Open Timeline</ScreenButton>
         <ScreenButton onClick={() => setStatus('Patient-friendly version')}><Icon name="edit_note" />Create Patient Explanation</ScreenButton>
+        <ScreenButton onClick={() => navigator.clipboard?.writeText('Sarah has reported sensitivity near tooth #30 during three recent visits.')}><Icon name="content_copy" />Copy</ScreenButton>
         <ScreenButton onClick={() => setStatus('Approved')}><Icon name="check_circle" />Approve</ScreenButton>
         <ScreenButton onClick={() => setStatus('Draft')}><Icon name="edit" />Edit</ScreenButton>
         <ScreenButton onClick={() => setDismissed(true)}><Icon name="close" />Dismiss</ScreenButton>
@@ -343,6 +361,7 @@ function DailyBrief({ setScreen }) {
 }
 
 function PatientTimeline({ filter, setFilter, compact = false }) {
+  const [expanded, setExpanded] = useState(compact ? null : 'Current Visit');
   const filters = ['All activity', 'Clinical', 'Imaging', 'Treatment', 'Communications', 'Insurance'];
   const visible = data.timeline.filter((event) => {
     if (filter === 'All activity') return true;
@@ -354,6 +373,7 @@ function PatientTimeline({ filter, setFilter, compact = false }) {
     <article className={`panel timeline-panel ${compact ? 'compact' : ''}`}>
       <div className="panel-title">
         <div><h2>Patient Timeline</h2><p>Chronological history for {data.patient.name}</p></div>
+        {compact && <ScreenButton className="text-action">View Full Timeline</ScreenButton>}
       </div>
       {!compact && (
         <div className="timeline-filters" role="tablist" aria-label="Timeline filters">
@@ -361,21 +381,36 @@ function PatientTimeline({ filter, setFilter, compact = false }) {
         </div>
       )}
       <ol className="timeline-list">
-        {visible.slice(0, compact ? 3 : visible.length).map((event) => <TimelineEvent event={event} key={`${event.date}-${event.title}`} />)}
+        {visible.slice(0, compact ? 3 : visible.length).map((event, index, list) => (
+          <React.Fragment key={`${event.date}-${event.title}`}>
+            {!compact && (index === 0 || event.year !== list[index - 1].year) && <li className="year-separator">{event.year}</li>}
+            <TimelineEvent event={event} expanded={expanded === event.date} onToggle={() => setExpanded(expanded === event.date ? null : event.date)} />
+          </React.Fragment>
+        ))}
       </ol>
     </article>
   );
 }
 
-function TimelineEvent({ event }) {
+function TimelineEvent({ event, expanded, onToggle }) {
   return (
-    <li className="timeline-event">
+    <li className={`timeline-event ${expanded ? 'expanded' : ''}`}>
       <span className="timeline-icon"><Icon name={event.icon} /></span>
       <div>
-        <time>{event.date}</time>
-        <h3>{event.title}</h3>
+        <ScreenButton className="timeline-main" onClick={onToggle} aria-expanded={expanded}>
+          <time>{event.date}</time>
+          <h3>{event.title}</h3>
+          <Icon name={expanded ? 'expand_less' : 'expand_more'} />
+        </ScreenButton>
         <p>{event.summary}</p>
-        <footer><span>{event.provider}</span>{event.tooth && <Badge tone="aqua">Tooth {event.tooth}</Badge>}<Badge>{event.category}</Badge><a href="#" onClick={(eventClick) => eventClick.preventDefault()}>{event.link}</a></footer>
+        <footer><span>{event.provider}</span><Badge>{event.type}</Badge>{event.tooth && <Badge tone="aqua">Tooth {event.tooth}</Badge>}<Badge>{event.category}</Badge><a href="#" onClick={(eventClick) => eventClick.preventDefault()}>{event.link}</a></footer>
+        {expanded && (
+          <section className="timeline-details">
+            <strong>Quick summary</strong>
+            <p>{event.summary} Attachments are available for review before documentation or patient communication.</p>
+            <div>{event.attachments.map((attachment) => <Badge tone="lavender" key={attachment}>{attachment}</Badge>)}</div>
+          </section>
+        )}
       </div>
     </li>
   );
@@ -401,14 +436,24 @@ function Sidebar({ screen, setScreen }) {
 }
 
 function TopBar({ setScreen, startDemo }) {
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   return (
     <header className="top-bar">
       <label className="search-box">
         <Icon name="search" />
         <input aria-label="Search patients, charts, or clinical notes" placeholder="Search patients, charts, or clinical notes..." />
+        <div className="search-suggestions" aria-label="Search suggestions">
+          <strong>Suggestions</strong>
+          <ScreenButton onClick={() => setScreen('profile')}>Sarah Johnson</ScreenButton>
+          <ScreenButton onClick={() => setScreen('chart')}>Tooth #30</ScreenButton>
+          <ScreenButton onClick={() => setScreen('patients')}>RecallFlow list</ScreenButton>
+        </div>
       </label>
       <div className="top-actions">
-        <ScreenButton aria-label="Notifications"><Icon name="notifications" /></ScreenButton>
+        <div className="notification-wrap">
+          <ScreenButton aria-label="Notifications" onClick={() => setNotificationsOpen(!notificationsOpen)}><Icon name="notifications" /></ScreenButton>
+          {notificationsOpen && <section className="notification-center"><h3>Notifications</h3><p>Sarah Johnson checked in for crown evaluation prep.</p><p>ClaimAssist needs one attachment reviewed.</p></section>}
+        </div>
         <ScreenButton aria-label="Help"><Icon name="help" /></ScreenButton>
         <ScreenButton className="demo-pill" onClick={startDemo}><Icon name="play_circle" />Presentation Demo</ScreenButton>
         <ScreenButton className="primary-pill" onClick={() => setScreen('patients')}><Icon name="add" />Add New Patient</ScreenButton>
@@ -461,7 +506,8 @@ function Shell({ screen, setScreen, startDemo, demoProps, children }) {
     <>
       <Sidebar screen={screen} setScreen={setScreen} />
       <TopBar setScreen={setScreen} startDemo={startDemo} />
-      <main className="content">{children}</main>
+      <main className={`content ${demoProps?.active ? 'presentation-mode' : ''}`}>{children}</main>
+      <ScreenButton className="floating-ai" onClick={() => setScreen('copilot')} aria-label="Open DentOS Copilot"><Icon name="auto_awesome" fill /></ScreenButton>
       <MobileNav screen={screen} setScreen={setScreen} />
       <PresentationDemoControls {...demoProps} setScreen={setScreen} />
     </>
@@ -507,23 +553,38 @@ function Dashboard(props) {
   const { setScreen, shellProps } = props;
   return (
     <Shell screen="dashboard" setScreen={setScreen} {...shellProps}>
-      <header className="page-head">
-        <h1>Good morning, Dr. Smith</h1>
-        <p>Practice performance is current through 2:00 PM. Sarah Johnson's crown evaluation is the key clinical review today.</p>
+      <header className="page-head dashboard-hero">
+        <div>
+          <Badge tone="aqua">Live practice awareness</Badge>
+          <h1>What needs attention today?</h1>
+          <p>Sarah Johnson's 2:00 PM crown evaluation, one authorization, and two recall opportunities shape the day.</p>
+        </div>
+        <div className="hero-pulse"><Icon name="monitoring" /><strong>Updated 2 min ago</strong></div>
       </header>
-      <section className="metric-grid">{data.metrics.map((metric) => <LiveMetricCard metric={metric} key={metric.label} />)}</section>
-      <section className="dashboard-grid">
-        <article className="panel health-panel"><h2>Practice Health Score</h2><div className="gauge"><span>92</span><small>Excellent</small></div><p>High confirmation rate, clean schedule flow, and timely claim follow-up. Last updated 3 minutes ago.</p></article>
+      <section className="attention-grid">
         <DailyBrief setScreen={setScreen} />
-        <article className="panel table-panel appointments">
-          <div className="panel-title"><h2>Today's Schedule</h2><ScreenButton aria-label="Filter schedule"><Icon name="filter_list" /></ScreenButton></div>
-          <table>
-            <thead><tr><th>Time</th><th>Patient</th><th>Type</th><th>Provider</th><th>Room</th><th>Status</th></tr></thead>
-            <tbody>{data.schedule.map((row) => <tr key={row.join()}>{row.map((cell, index) => <td key={`${cell}-${index}`}>{index === 5 ? <mark>{cell}</mark> : cell}</td>)}</tr>)}</tbody>
-          </table>
-        </article>
-        <PatientTimeline compact filter="All activity" setFilter={() => {}} />
-        <InsightHub compact setScreen={setScreen} />
+        <article className="panel health-panel"><h2>Practice Health</h2><div className="gauge"><span>92</span><small>Excellent</small></div><p>Strong confirmation rate and clean schedule flow.</p></article>
+      </section>
+      <section className="metric-grid">{data.metrics.map((metric) => <LiveMetricCard metric={metric} key={metric.label} />)}</section>
+      <section className="dashboard-focus-grid">
+        <section className="focus-column">
+          <h2>Today's Patients</h2>
+          <article className="panel table-panel appointments">
+            <div className="panel-title"><h2>Schedule flow</h2><ScreenButton aria-label="Filter schedule"><Icon name="filter_list" /></ScreenButton></div>
+            <table>
+              <thead><tr><th>Time</th><th>Patient</th><th>Type</th><th>Provider</th><th>Status</th></tr></thead>
+              <tbody>{data.schedule.map((row) => <tr key={row.join()}>{[row[0], row[1], row[2], row[3], row[5]].map((cell, index) => <td key={`${cell}-${index}`}>{index === 4 ? <mark>{cell}</mark> : cell}</td>)}</tr>)}</tbody>
+            </table>
+          </article>
+        </section>
+        <section className="focus-column">
+          <h2>Today's Risks</h2>
+          <PatientTimeline compact filter="All activity" setFilter={() => {}} />
+        </section>
+        <section className="focus-column full">
+          <h2>Today's Opportunities</h2>
+          <InsightHub compact setScreen={setScreen} />
+        </section>
       </section>
     </Shell>
   );
@@ -559,39 +620,50 @@ function Profile({ setScreen, shellProps, profileTab, setProfileTab }) {
   const [timelineFilter, setTimelineFilter] = useState('All activity');
   return (
     <Shell screen="profile" setScreen={setScreen} {...shellProps}>
-      <section className="patient-hero panel">
+      <section className="patient-hero patient-hero-premium panel">
         <img alt={data.patient.name} src={data.patient.photo} />
-        <div><h1>{data.patient.name} <span>ID: {data.patient.id}</span></h1><div className="profile-facts">{[
-          ['Age / DOB', `${data.patient.age} / ${data.patient.dob}`],
-          ['Provider', data.patient.provider],
-          ['Contact', data.patient.phone],
-          ['Insurance', data.patient.insurance],
-          ['Last Visit', data.patient.lastVisit],
-          ['Next Visit', data.patient.nextVisit],
-          ['Recall', data.patient.recallStatus],
-          ['Status', data.patient.treatmentStatus],
-        ].map(([label, fact]) => <p key={label}><small>{label}</small><strong>{fact}</strong></p>)}</div></div>
-        <div className="hero-actions"><ScreenButton onClick={() => setScreen('chart')}><Icon name="dentistry" />Open Tooth #30</ScreenButton><ScreenButton>Edit Profile</ScreenButton></div>
+        <div>
+          <div className="patient-title-row">
+            <div><Badge tone="aqua">{data.patient.status}</Badge><h1>{data.patient.name}</h1><p>{data.patient.concern} - {data.patient.primaryTooth} - {data.patient.treatmentStatus}</p></div>
+            <span className="patient-id">ID {data.patient.id}</span>
+          </div>
+          <div className="profile-facts">{[
+            ['Age', data.patient.age],
+            ['DOB', data.patient.dob],
+            ['Primary Provider', data.patient.provider],
+            ['Insurance', data.patient.insurance],
+          ].map(([label, fact]) => <p key={label}><small>{label}</small><strong>{fact}</strong></p>)}</div>
+        </div>
+        <div className="hero-actions"><ScreenButton><Icon name="chat" />Message</ScreenButton><ScreenButton><Icon name="calendar_add_on" />Schedule</ScreenButton><ScreenButton onClick={() => setScreen('smilelens')}><Icon name="summarize" />Generate Summary</ScreenButton></div>
       </section>
       <nav className="tabs" role="tablist" aria-label="Patient profile tabs">{['Overview', 'History', 'Clinical', 'Imaging', 'Treatment', 'Financial', 'Files', 'Messages'].map((tab) => <ScreenButton aria-selected={profileTab === tab} className={profileTab === tab ? 'active' : ''} key={tab} onClick={() => setProfileTab(tab)} role="tab">{tab}</ScreenButton>)}</nav>
       {profileTab === 'History' ? (
         <PatientTimeline filter={timelineFilter} setFilter={setTimelineFilter} />
       ) : (
-        <section className="profile-grid">
-          <div className="left-stack">
-            <div className="mini-grid"><article className="panel score"><small>Smile Score</small><strong>87</strong><span>+4 pts vs last month</span><i /></article><article className="panel"><small>Primary Area</small><strong>Tooth #30</strong><span>Area for clinician review</span></article><article className="panel"><small>Balance</small><strong>{data.patient.balance}</strong><span>Estimated patient portion</span></article></div>
-            <CopilotInsightCard onOpenChart={() => setScreen('chart')} onOpenTimeline={() => setProfileTab('History')} />
-            <PatientViewToggle mode={viewMode} setMode={setViewMode} />
-            <PatientExplanation mode={viewMode} />
+        <>
+          <section className="quick-metrics">
+            <article className="panel score"><small>Smile Score</small><strong>{data.patient.smileScore}</strong><span>Stable, improved since last visit</span><i /></article>
+            <article className="panel"><small>Balance</small><strong>{data.patient.balance}</strong><span>Estimated patient portion</span></article>
+            <article className="panel"><small>Next Visit</small><strong>2:00 PM</strong><span>Crown evaluation</span></article>
+            <article className="panel alert-metric"><small>Medical Alerts</small><strong>2</strong><span>Penicillin allergy, asthma</span></article>
+          </section>
+          <section className="patient-workspace">
+          <div className="patient-main">
+            <PatientTimeline filter={timelineFilter} setFilter={setTimelineFilter} />
             <DentalChartPreview setScreen={setScreen} />
-            <PatientTimeline compact filter="All activity" setFilter={() => {}} />
+            <article className="panel treatment-summary"><div className="panel-title"><h2>Treatment</h2><ScreenButton onClick={() => setScreen('smilelens')}>Open SmileLens</ScreenButton></div><p>{data.patient.plan}. Treatment is under consideration and remains clinician-reviewed.</p><div className="status-stack"><Badge tone="lavender">Crown evaluation</Badge><Badge tone="warning">Not finalized</Badge><Badge tone="aqua">Patient-friendly summary available</Badge></div></article>
+            <article className="panel imaging-preview"><div className="panel-title"><h2>Imaging Preview</h2><ScreenButton onClick={() => setScreen('chart')}>Review</ScreenButton></div><div className="image-row">{data.imaging.map((image) => <figure key={image.title}><img alt={image.title} src={image.src} /><figcaption>{image.title}<span>{image.date}</span></figcaption></figure>)}</div></article>
           </div>
-          <aside className="right-stack">
+          <aside className="patient-aside">
             <InfoPanel title="Medical Alerts" icon="warning" alert items={data.patient.alerts} />
-            <InfoPanel title="Active Treatment" icon="task_alt" items={['Tooth #30 crown evaluation - treatment under consideration', 'Review imaging before clinical decision-making', 'Treatment status: not finalized']} />
-            <InfoPanel title="Recent Activity" icon="history" items={data.timeline.slice(-3).map((event) => `${event.date} - ${event.title}`)} />
+            <CopilotInsightCard compact onOpenChart={() => setScreen('chart')} onOpenTimeline={() => setProfileTab('History')} />
+            <InfoPanel title="Insurance" icon="payments" items={['Delta Dental PPO', 'Estimated coverage placeholder', 'Authorization review may be needed']} />
+            <InfoPanel title="Upcoming Tasks" icon="task_alt" items={['Review imaging with Dr. Smith', 'Prepare patient-friendly explanation', 'Confirm insurance estimate']} />
           </aside>
-        </section>
+          </section>
+          <PatientViewToggle mode={viewMode} setMode={setViewMode} />
+          <PatientExplanation mode={viewMode} />
+        </>
       )}
     </Shell>
   );
@@ -641,8 +713,8 @@ function SelectedToothPanel({ setScreen }) {
         {[
           ['Review Imaging', 'chart'],
           ['Add Clinical Note', 'chart'],
-          ['Compare Treatment Options', 'chart'],
-          ['Open SmileLens', 'profile'],
+          ['Compare Treatment Options', 'smilelens'],
+          ['Open SmileLens', 'smilelens'],
           ['Mark for Monitoring', 'chart'],
         ].map(([label, target]) => <ScreenButton key={label} onClick={() => setScreen(target)}>{label}</ScreenButton>)}
       </div>
@@ -685,11 +757,11 @@ function Chart({ setScreen, shellProps }) {
   const lower = [32, 31, 30, 29, '28-17'];
   return (
     <Shell screen="chart" setScreen={setScreen} {...shellProps}>
-      <section className="chart-workspace">
+      <section className="chart-workspace connected-tooth-workspace">
+        <article className="panel chart-header connected-header"><div><Badge tone="aqua">Sarah Johnson</Badge><h1>Tooth #30 clinical workspace</h1><p>The selected tooth remains visible while notes, imaging, and treatment considerations stay connected to the patient story.</p></div><div><ScreenButton><Icon name="add" />Add Finding</ScreenButton><ScreenButton onClick={() => setScreen('smilelens')}>Open SmileLens</ScreenButton></div></article>
         <div className="chart-main">
-          <article className="panel chart-header"><div><h1>Interactive Odontogram</h1><p>Tooth #30 selected for review. No condition is marked confirmed unless stored in the clinical record.</p></div><div><ScreenButton><Icon name="add" />Add Finding</ScreenButton><ScreenButton>Export</ScreenButton></div></article>
-          <article className="panel odontogram"><small>Upper Maxillary Arch</small><div className="arch upper">{upper.map((tooth) => <Tooth key={tooth} tooth={tooth} />)}</div><div className="arch lower">{lower.map((tooth) => <Tooth key={tooth} tooth={tooth} selected={tooth === 30} />)}</div><small>Lower Mandibular Arch</small><div className="legend">{['Healthy', 'Filling', 'Crown', 'Area under review', 'Implant', 'Missing'].map((label) => <span key={label}><i />{label}</span>)}</div></article>
           <ToothVisualization />
+          <article className="panel odontogram"><small>Upper Maxillary Arch</small><div className="arch upper">{upper.map((tooth) => <Tooth key={tooth} tooth={tooth} />)}</div><div className="arch lower">{lower.map((tooth) => <Tooth key={tooth} tooth={tooth} selected={tooth === 30} />)}</div><small>Lower Mandibular Arch</small><div className="legend">{['Healthy', 'Filling', 'Crown', 'Area under review', 'Implant', 'Missing'].map((label) => <span key={label}><i />{label}</span>)}</div></article>
         </div>
         <aside className="chart-side"><SelectedToothPanel setScreen={setScreen} /><CopilotInsightCard compact onOpenChart={() => setScreen('chart')} onOpenTimeline={() => setScreen('profile')} /></aside>
       </section>
@@ -725,6 +797,50 @@ function CopilotWorkspace({ setScreen, shellProps }) {
   );
 }
 
+function SmileLens({ setScreen, shellProps }) {
+  const [viewMode, setViewMode] = useState('patient');
+  return (
+    <Shell screen="smilelens" setScreen={setScreen} {...shellProps}>
+      <section className="smilelens-hero panel">
+        <div>
+          <Badge tone="lavender">SmileLens</Badge>
+          <h1>Explain treatment options without overwhelming the patient.</h1>
+          <p>Your dentist is reviewing tooth #30 and may discuss options after evaluating imaging, symptoms, and the existing chart entry.</p>
+          <div className="smilelens-actions"><ScreenButton><Icon name="download" />Download Summary</ScreenButton><ScreenButton><Icon name="mail" />Email Patient</ScreenButton><ScreenButton><Icon name="compare_arrows" />Compare Options</ScreenButton></div>
+        </div>
+        <ToothVisualization />
+      </section>
+      <section className="smilelens-grid">
+        <article className="panel treatment-comparison">
+          <div className="panel-title"><h2>Treatment Comparison</h2><PatientViewToggle mode={viewMode} setMode={setViewMode} /></div>
+          <div className="comparison-cards">
+            {[
+              ['Monitor', 'Track symptoms and review again if sensitivity changes.', '1 visit', 'Lower immediate cost'],
+              ['Restore', 'Discuss a restorative option if clinical review supports it.', '1-2 visits', 'Estimate pending'],
+              ['Crown Evaluation', 'Review whether a crown may protect the tooth long term.', '2 visits', 'Insurance estimate needed'],
+            ].map(([title, text, visits, estimate]) => <section key={title}><h3>{title}</h3><p>{text}</p><Badge tone="aqua">{visits}</Badge><Badge tone="lavender">{estimate}</Badge></section>)}
+          </div>
+        </article>
+        <article className="panel patient-mode-card premium"><h2>{viewMode === 'patient' ? 'Patient Explanation' : 'Clinician Planning Notes'}</h2><p>{viewMode === 'patient' ? 'Your dentist is reviewing this area because sensitivity has been mentioned more than once. The next step is to look at the tooth, review images, and talk through options in plain language.' : 'Clinician view keeps tooth number, imaging references, prior notes, treatment considerations, and draft documentation controls visible.'}</p><ScreenButton><Icon name="summarize" />Generate Take-Home Summary</ScreenButton></article>
+        <article className="panel treatment-timeline"><h2>Treatment Timeline</h2>{['Evaluation and imaging review', 'Discuss treatment options', 'Confirm insurance estimate', 'Schedule treatment if selected', 'Recovery and follow-up overview'].map((item, index) => <p key={item}><span>{index + 1}</span>{item}</p>)}</article>
+        <article className="panel estimate-card"><h2>Estimated Visits</h2><strong>1-2 visits</strong><p>Recovery expectations and cost estimates remain editable before sharing.</p><Badge tone="warning">Estimated insurance coverage placeholder</Badge></article>
+      </section>
+    </Shell>
+  );
+}
+
+function PatientPortal({ setScreen, shellProps }) {
+  return (
+    <Shell screen="portal" setScreen={setScreen} {...shellProps}>
+      <header className="page-head"><h1>Patient Portal Preview</h1><p>A calm take-home view for Sarah Johnson with editable education, appointment expectations, and secure messaging.</p></header>
+      <section className="portal-grid">
+        <article className="panel patient-mode-card premium"><h2>Take-Home Summary Draft</h2><p>Your dentist is reviewing tooth #30 because you have mentioned sensitivity during recent visits. This summary is editable by the practice before it is shared.</p><ScreenButton>Email Patient</ScreenButton></article>
+        <article className="panel"><h2>Next Steps</h2><p>Review imaging, discuss options, confirm insurance estimate, and decide together whether treatment is appropriate.</p></article>
+      </section>
+    </Shell>
+  );
+}
+
 function Analytics({ setScreen, shellProps }) {
   return <Shell screen="analytics" setScreen={setScreen} {...shellProps}><header className="page-head"><h1>InsightHub</h1><p>Performance insights linked to practical follow-up workflows.</p></header><InsightHub setScreen={setScreen} /></Shell>;
 }
@@ -750,8 +866,10 @@ function App() {
   if (screen === 'patients') return <Patients setScreen={setScreen} shellProps={shellProps} />;
   if (screen === 'profile') return <Profile setScreen={setScreen} shellProps={shellProps} profileTab={profileTab} setProfileTab={setProfileTab} />;
   if (screen === 'chart') return <Chart setScreen={setScreen} shellProps={shellProps} />;
+  if (screen === 'smilelens') return <SmileLens setScreen={setScreen} shellProps={shellProps} />;
   if (screen === 'analytics') return <Analytics setScreen={setScreen} shellProps={shellProps} />;
   if (screen === 'copilot') return <CopilotWorkspace setScreen={setScreen} shellProps={shellProps} />;
+  if (screen === 'portal') return <PatientPortal setScreen={setScreen} shellProps={shellProps} />;
   return <Dashboard setScreen={setScreen} shellProps={shellProps} />;
 }
 
