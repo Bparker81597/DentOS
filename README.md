@@ -7,14 +7,42 @@ PTL DentOS is a polished front-end prototype for a dental practice operating sys
 - Patient directory
 - Patient profile and clinical workspace
 - Interactive digital dental chart / odontogram
+- DentOS Copilot workflow support
+- InsightHub analytics
+- Presentation demo journey
 
 The app is built with Vite and React, uses a Pages-safe `/DentOS/` base path, and includes a GitHub Actions workflow for GitHub Pages deployment.
+
+## Current Prototype Features
+
+- DentOS Copilot branding with "Powered by Nova Intelligence" support labels
+- AI-assisted observation cards with provenance, confidence context, review states, and clinician controls
+- Sarah Johnson demo patient story across dashboard, directory, profile, timeline, and chart
+- Patient timeline with clinical, imaging, treatment, communication, and insurance filters
+- Selected-tooth viewer for tooth #30 with careful clinical language
+- Interactive-style tooth visualization placeholder with rotate, zoom, view-mode, and overlay controls
+- Clinician View and Patient View explanations with editable take-home summary flow
+- Live dashboard metrics with timestamps and current-status labels
+- Actionable daily brief, RecallFlow, ClaimAssist, and InsightHub workflow links
+- Presentation Demo controls, also available with `?demo=true`
 
 ## Local Development
 
 ```bash
 npm install
 npm run dev
+```
+
+Open:
+
+```text
+http://127.0.0.1:5173/DentOS/
+```
+
+Presentation mode:
+
+```text
+http://127.0.0.1:5173/DentOS/?demo=true
 ```
 
 ## Production Build
