@@ -2244,8 +2244,8 @@ button:active {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(17, 28, 45, 0.42);
-  backdrop-filter: blur(4px);
+  background: rgba(17, 28, 45, 0.18);
+  backdrop-filter: blur(1.5px);
 }
 
 .welcome-modal {
@@ -2253,16 +2253,22 @@ button:active {
   top: 50%;
   left: 50%;
   display: grid;
-  gap: 18px;
-  width: min(900px, calc(100vw - 32px));
+  gap: 24px;
+  width: min(1120px, calc(100vw - 32px));
   max-height: calc(100vh - 40px);
   overflow: auto;
-  padding: 34px;
+  padding: clamp(26px, 4vw, 48px);
   border: 1px solid rgba(93, 216, 226, 0.28);
   border-radius: 22px;
   background: #fff;
   box-shadow: 0 30px 90px rgba(17, 28, 45, 0.28);
   transform: translate(-50%, -50%);
+}
+
+.welcome-header {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
 }
 
 .welcome-modal h1,
@@ -2278,10 +2284,51 @@ button:active {
   line-height: 1.55;
 }
 
+.welcome-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.65fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.role-preview {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid rgba(0, 105, 112, 0.18);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(93, 216, 226, 0.11), rgba(233, 221, 255, 0.28));
+  box-shadow: 0 16px 40px rgba(17, 28, 45, 0.08);
+}
+
+.role-preview small,
+.role-preview p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.role-preview h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 24px/1.15 "Plus Jakarta Sans", sans-serif;
+}
+
+.role-preview ul,
+.tour-tooltip ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
 .modal-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  align-items: center;
 }
 
 .modal-actions button,
@@ -2300,10 +2347,19 @@ button:active {
   background: var(--primary);
 }
 
+.modal-actions .text-link {
+  min-height: auto;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .role-selector {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .role-selector.compact {
@@ -2311,21 +2367,85 @@ button:active {
 }
 
 .role-selector button {
+  position: relative;
   display: grid;
-  gap: 6px;
-  padding: 14px;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  min-height: 104px;
+  padding: 16px;
   text-align: left;
+  box-shadow: 0 6px 18px rgba(17, 28, 45, 0.04);
 }
 
 .role-selector button.active {
-  border-color: rgba(0, 105, 112, 0.32);
-  background: rgba(93, 216, 226, 0.12);
+  border-color: rgba(0, 105, 112, 0.58);
+  outline: 3px solid rgba(93, 216, 226, 0.18);
+  background: rgba(93, 216, 226, 0.14);
+  box-shadow: 0 14px 34px rgba(0, 105, 112, 0.12);
+  transform: translateY(-1px);
+}
+
+.role-selector button:focus-visible,
+.tour-actions button:focus-visible,
+.modal-actions button:focus-visible,
+.demo-role-select select:focus-visible {
+  outline: 3px solid rgba(93, 216, 226, 0.45);
+  outline-offset: 3px;
+}
+
+.role-selector strong,
+.role-selector span:not(.role-icon) {
+  grid-column: 2;
 }
 
 .role-selector span {
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
+}
+
+.role-icon {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--primary);
+  background: rgba(0, 105, 112, 0.08);
+}
+
+.role-selector em {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.more-roles {
+  grid-column: 1 / -1;
+  padding: 12px;
+  border: 1px dashed rgba(109, 121, 123, 0.42);
+  border-radius: 14px;
+}
+
+.more-roles summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 900;
+}
+
+.more-roles div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .tour-layer {
@@ -2335,9 +2455,9 @@ button:active {
 .tour-highlight {
   position: fixed;
   z-index: 121;
-  border: 2px solid var(--primary-bright);
+  border: 2px solid rgba(0, 105, 112, 0.88);
   border-radius: 18px;
-  box-shadow: 0 0 0 9999px rgba(17, 28, 45, 0.42), 0 0 30px rgba(93, 216, 226, 0.55);
+  box-shadow: 0 0 0 9999px rgba(17, 28, 45, 0.16), 0 20px 50px rgba(0, 105, 112, 0.16);
   pointer-events: none;
   transition: inset 180ms ease, width 180ms ease, height 180ms ease, transform 180ms ease;
 }
@@ -2346,14 +2466,83 @@ button:active {
   position: fixed;
   z-index: 122;
   display: grid;
-  gap: 10px;
-  width: min(370px, calc(100vw - 32px));
-  padding: 20px;
+  gap: 12px;
+  width: min(390px, calc(100vw - 32px));
+  min-height: 240px;
+  padding: 22px;
   border: 1px solid rgba(132, 85, 239, 0.24);
   border-radius: 18px;
   background: #fff;
   box-shadow: 0 24px 70px rgba(17, 28, 45, 0.26);
   pointer-events: auto;
+}
+
+.tour-tooltip::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: inherit;
+  border-right: 0;
+  border-bottom: 0;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.tour-tooltip[data-placement="right"]::after {
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.tour-tooltip[data-placement="left"]::after {
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%) rotate(135deg);
+}
+
+.tour-tooltip[data-placement="bottom"]::after {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tour-tooltip[data-placement="top"]::after {
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.tour-tooltip[data-placement="center"]::after {
+  display: none;
+}
+
+.tour-header {
+  display: grid;
+  gap: 5px;
+}
+
+.tour-header strong {
+  font-size: 13px;
+}
+
+.tour-header span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tour-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-high);
+}
+
+.tour-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
 }
 
 .tour-tooltip small,
@@ -2375,6 +2564,35 @@ button:active {
   line-height: 1.5;
 }
 
+.dental-context {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(132, 85, 239, 0.18);
+  border-radius: 12px;
+  background: rgba(233, 221, 255, 0.22);
+}
+
+.dental-context button {
+  justify-self: start;
+  min-height: 34px;
+  border: 1px solid rgba(132, 85, 239, 0.24);
+  border-radius: 9px;
+  color: var(--secondary);
+  font-weight: 900;
+  background: #fff;
+}
+
+.tour-tooltip.completion {
+  width: min(460px, calc(100vw - 32px));
+}
+
+.next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
 .tour-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2391,6 +2609,11 @@ button:active {
 }
 
 .tour-actions button:nth-child(2) {
+  color: #fff;
+  background: var(--primary);
+}
+
+.tour-tooltip.completion .tour-actions button:first-child {
   color: #fff;
   background: var(--primary);
 }
@@ -2504,6 +2727,41 @@ button:active {
   background: linear-gradient(90deg, var(--primary), var(--primary-bright));
 }
 
+.path-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.path-list span {
+  padding: 7px 10px;
+  border: 1px solid rgba(0, 105, 112, 0.12);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.demo-role-select {
+  display: grid;
+  gap: 3px;
+  min-width: 150px;
+  color: #dbe4ea;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.demo-role-select select {
+  min-height: 36px;
+  border: 1px solid rgba(93, 216, 226, 0.32);
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(0, 79, 84, 0.72);
+  font: 800 13px "Inter", sans-serif;
+}
+
 .badge-row,
 .help-search div {
   display: flex;
@@ -2576,11 +2834,33 @@ button:active {
     grid-template-columns: 1fr;
   }
 
+  .welcome-grid,
+  .more-roles div {
+    grid-template-columns: 1fr;
+  }
+
+  .role-preview {
+    position: static;
+  }
+
   .tour-tooltip {
     left: 16px !important;
     right: 16px;
     top: auto !important;
     bottom: 82px;
+    width: auto;
+    min-height: auto;
+    max-height: 52vh;
+    overflow: auto;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .tour-tooltip::after {
+    display: none;
+  }
+
+  .tour-highlight {
+    box-shadow: 0 0 0 9999px rgba(17, 28, 45, 0.12), 0 12px 32px rgba(0, 105, 112, 0.16);
   }
 
   .learning-panel {

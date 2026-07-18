@@ -208,15 +208,118 @@ const data = {
 
 const learningData = {
   roles: [
-    ['dentist', 'Dentist', 'Learn patient review, imaging, clinical history, SmileLens, treatment communication, and Copilot review workflows.'],
-    ['hygienist', 'Dental Hygienist', 'Learn hygiene workflows, patient education, timeline updates, and recall preparation.'],
-    ['assistant', 'Dental Assistant', 'Learn room preparation, imaging, chart updates, treatment support, clinical notes, and patient handoffs.'],
-    ['front-desk', 'Front Desk', 'Learn scheduling, check-in, patient communication, RecallFlow, balances, forms, and confirmations.'],
-    ['manager', 'Office Manager', 'Learn InsightHub, production, scheduling performance, claims, staff workflows, and operational opportunities.'],
-    ['insurance', 'Insurance Coordinator', 'Learn ClaimAssist, treatment estimates, missing documentation, authorizations, and claim follow-up.'],
-    ['new-team', 'New Team Member', 'Learn the DentOS basics and how the connected workspace fits together.'],
-    ['general', 'General Product Tour', 'Learn the full platform through a guided product overview.'],
+    ['dentist', 'Dentist', 'Patient review, imaging, SmileLens, treatment communication, Copilot review.'],
+    ['hygienist', 'Dental Hygienist', 'Hygiene workflow, patient education, timeline updates, recall preparation.'],
+    ['assistant', 'Dental Assistant', 'Room preparation, imaging support, chart updates, clinical handoffs.'],
+    ['front-desk', 'Front Desk', 'Scheduling, check-in, confirmations, RecallFlow, forms, balances.'],
+    ['manager', 'Office Manager', 'InsightHub, production, utilization, claims, operational opportunities.'],
+    ['insurance', 'Insurance Coordinator', 'ClaimAssist, authorizations, documentation, estimates, follow-up.'],
+    ['new-team', 'New Team Member', 'Navigation, patient search, terminology, common workflows.'],
+    ['general', 'General Product Tour', 'A balanced overview across core DentOS modules.'],
   ],
+  primaryRoles: ['dentist', 'hygienist', 'assistant', 'front-desk', 'manager', 'insurance'],
+  moreRoles: ['new-team', 'general'],
+  roleIcons: {
+    dentist: 'dentistry',
+    hygienist: 'health_and_safety',
+    assistant: 'clinical_notes',
+    'front-desk': 'event_available',
+    manager: 'monitoring',
+    insurance: 'payments',
+    'new-team': 'person_add',
+    general: 'explore',
+  },
+  rolePreview: {
+    dentist: ['Clinical concerns', 'Medical alerts', 'Imaging review', 'Tooth #30 workflow', 'SmileLens approval', 'Copilot source review'],
+    hygienist: ['Hygiene schedule', 'Medical updates', 'Periodontal context', 'Patient education', 'Recall preparation', 'Clinical notes'],
+    assistant: ['Room preparation', 'Imaging support', 'Procedure details', 'Chart updates', 'Documentation tasks', 'Patient handoffs'],
+    'front-desk': ['Scheduling', 'Patient check-in', 'Appointment confirmation', 'RecallFlow', 'Forms', 'Balances'],
+    manager: ['Production', 'Schedule utilization', 'Recall performance', 'Claim delays', 'Patient flow', 'Operational risks'],
+    insurance: ['ClaimAssist', 'Authorizations', 'Attachments', 'Insurance estimates', 'Missing information', 'Aging claims'],
+    'new-team': ['Navigation', 'Patient search', 'Dental terms', 'Help Center', 'Safety labels', 'Escalation guidance'],
+    general: ['Dashboard', 'Patient workspace', 'Timeline', 'SmileLens', 'Copilot', 'InsightHub'],
+  },
+  roleActions: {
+    dentist: ['Review a Clinical Alert', 'Open Sarah Johnson', 'Review Tooth #30'],
+    hygienist: ['Review Hygiene Patients', 'Open Sarah Johnson', 'Prepare Patient Education'],
+    assistant: ['Review Room Prep', 'Open Imaging Support', 'Add a Clinical Note'],
+    'front-desk': ["Review Today's Schedule", 'Confirm an Appointment', 'Open RecallFlow'],
+    manager: ['Open InsightHub', 'Review Schedule Utilization', 'Review Aging Claims'],
+    insurance: ['Open ClaimAssist', 'Review Missing Documentation', 'Review Pending Authorization'],
+    'new-team': ['Open DentOS Academy', 'Search Help', 'Review Patient Workspace'],
+    general: ['Continue Product Tour', 'Open Sarah Johnson', 'Explore DentOS Academy'],
+  },
+  roleCopy: {
+    dentist: {
+      dashboard: 'Review patients with clinical concerns, medical alerts, imaging, or treatment decisions that may require your attention.',
+      profile: 'Start with identity, alerts, timeline, tooth context, and source-reviewed Copilot summaries before discussing treatment options.',
+      chart: 'Use the selected tooth workspace to connect chart entries, imaging, symptoms, and treatment considerations under clinician review.',
+      smilelens: 'Use SmileLens to prepare a patient-friendly explanation after the clinical story and options have been reviewed.',
+    },
+    hygienist: {
+      dashboard: 'Review hygiene patients, medical updates, periodontal information, overdue recalls, and education opportunities.',
+      profile: 'Use the timeline to find hygiene history, patient-reported concerns, and education opportunities before handoff.',
+      chart: 'Review tooth context and notes that may affect hygiene education or escalation to the dentist.',
+      smilelens: 'Use patient-friendly visuals to support preventive education and clarify what the dentist may review.',
+    },
+    assistant: {
+      dashboard: 'Review room-preparation needs, imaging, procedure details, medical alerts, and documentation tasks.',
+      profile: 'Confirm patient details, alerts, imaging needs, and handoff notes before the clinical visit begins.',
+      chart: 'Use the tooth panel to keep imaging, chart status, and note-taking support connected.',
+      smilelens: 'Prepare visual materials and draft summaries for clinician review before patient sharing.',
+    },
+    'front-desk': {
+      dashboard: 'Review confirmation status, incomplete forms, balances, open chair time, and patients who may require outreach.',
+      profile: 'Use contact, insurance, next-visit, communication, and balance details to support patient flow.',
+      chart: 'Clinical chart details stay visible for context, but front desk workflows should route clinical questions to the care team.',
+      smilelens: 'Use approved patient-friendly summaries to support follow-up communication without adding clinical conclusions.',
+    },
+    manager: {
+      dashboard: 'Review production, schedule utilization, recall opportunities, claim delays, and workflow issues affecting the practice.',
+      profile: 'Use the patient story to understand how clinical, administrative, and communication workflows connect.',
+      chart: 'Review how selected-tooth context supports operational readiness without replacing clinical judgment.',
+      smilelens: 'Use SmileLens as a communication workflow that may support treatment acceptance after clinician review.',
+    },
+    insurance: {
+      dashboard: 'Review pending authorizations, missing documentation, claim age, insurance estimates, and follow-up requirements.',
+      profile: 'Use insurance, treatment status, timeline records, and draft documentation cues to prepare review-ready claim support.',
+      chart: 'Look for chart entries, imaging references, and treatment status that may support documentation after review.',
+      smilelens: 'Use treatment concepts and estimates as placeholders that require practice review before sharing.',
+    },
+    'new-team': {
+      dashboard: 'Learn where daily priorities, patients, risks, opportunities, and help resources live.',
+      profile: 'Learn how DentOS organizes one patient story across identity, timeline, alerts, chart, and education tools.',
+      chart: 'Learn how a selected tooth connects related records without creating a diagnosis.',
+      smilelens: 'Learn how clinical concepts can be translated into patient-friendly language after review.',
+    },
+    general: {
+      dashboard: 'Use the dashboard to understand what needs attention first across the practice.',
+      profile: 'Use the patient workspace to understand Sarah Johnson’s story in one connected view.',
+      chart: 'Use the tooth workspace to see how DentOS connects records, imaging, and actions.',
+      smilelens: 'Use SmileLens to see how DentOS supports calm patient communication.',
+    },
+  },
+  learningPaths: {
+    dentist: ['Dashboard', 'Patient Workspace', 'Medical Alerts', 'Timeline', 'Tooth Workspace', 'Imaging', 'DentOS Copilot', 'SmileLens'],
+    'front-desk': ['Dashboard', 'Schedule', 'Check-In', 'Patient Communication', 'RecallFlow', 'Forms and Balances', 'Help Center'],
+    manager: ['Dashboard', 'InsightHub', 'Schedule Utilization', 'Recall Performance', 'Claim Delays', 'Operational Opportunities'],
+    insurance: ['Dashboard', 'ClaimAssist', 'Authorizations', 'Required Attachments', 'Insurance Estimates', 'Follow-Up'],
+    general: ['Welcome to DentOS', 'Dashboard Basics', 'Finding a Patient', 'Reviewing a Patient', 'Patient Timeline', 'Dental Chart and Tooth Selection', 'DentOS Copilot', 'SmileLens', 'ClaimAssist', 'RecallFlow', 'InsightHub', 'Patient Portal'],
+  },
+  dentalContext: {
+    Sensitivity: 'Repeated sensitivity does not establish a diagnosis. It is a patient-reported symptom that may prompt a dentist to review examination findings, history, and imaging.',
+    'Tooth #30': 'Tooth #30 is the lower-right first permanent molar in the Universal Numbering System.',
+    Crown: 'A crown is a restoration that covers the visible portion of a tooth. Whether a crown is appropriate depends on clinical evaluation.',
+    'Medical Alert': "Recorded medical alerts should be verified according to the dental practice's clinical workflow before treatment.",
+    'Copilot Safety': 'Copilot does not diagnose Sarah or decide whether a crown is appropriate. It summarizes available records for review.',
+  },
+  completion: {
+    dashboard: ['Review daily priorities', 'Identify schedule risks', 'Find practice opportunities', 'Open DentOS Copilot', 'Continue into patient review'],
+    profile: ['Review patient identity and alerts', 'Scan Sarah Johnson’s timeline', 'Find tooth #30 context', 'Use patient-friendly explanation tools'],
+    chart: ['Select tooth #30', 'Review existing chart context', 'Open imaging and notes', 'Keep treatment under consideration'],
+    smilelens: ['Switch between clinician and patient views', 'Compare treatment concepts', 'Keep summaries editable', 'Generate take-home education after review'],
+    copilot: ['Review Copilot sources', 'Understand confidence labels', 'Keep AI documentation in draft', 'Approve, edit, or dismiss content'],
+  },
   badges: ['DentOS Basics', 'Patient Workspace', 'Scheduling Essentials', 'SmileLens Guide', 'ClaimAssist Basics', 'RecallFlow Ready', 'Copilot Reviewer'],
   progress: { completedLessons: 6, totalLessons: 10, completedTutorials: 4, currentPath: 'Front Desk Learning Path', recentLesson: 'Tooth #30 selected-tooth workflow' },
   tutorials: {
@@ -330,40 +433,115 @@ function ReviewRequiredBadge() {
   return <Badge tone="warning">Clinician review required</Badge>;
 }
 
-function getTutorialForScreen(screen) {
-  if (screen === 'history') return learningData.tutorials.profile;
-  return learningData.tutorials[screen] || learningData.tutorials.dashboard;
+function getRoleMeta(role) {
+  const entry = learningData.roles.find(([id]) => id === role) || learningData.roles.find(([id]) => id === 'general');
+  return { id: entry[0], title: entry[1], description: entry[2], icon: learningData.roleIcons[entry[0]] || 'school' };
+}
+
+function getRoleCopy(role, screen, fallback) {
+  const normalized = screen === 'history' ? 'profile' : screen;
+  return learningData.roleCopy[role]?.[normalized] || learningData.roleCopy.general?.[normalized] || fallback;
+}
+
+function getTutorialForScreen(screen, role = 'general') {
+  const normalized = screen === 'history' ? 'profile' : screen;
+  const baseSteps = learningData.tutorials[normalized] || learningData.tutorials.dashboard;
+  return baseSteps.map(([title, selector, copy], index) => ({
+    title,
+    selector,
+    copy: index === 0 ? getRoleCopy(role, normalized, copy) : copy,
+    contentType: normalized === 'copilot' ? 'AI Safety Guidance' : title.includes('Insurance') ? 'Insurance Education' : 'Product Tutorial',
+    dentalContext:
+      title.includes('Tooth') ? 'Tooth #30'
+        : title.includes('Medical') ? 'Medical Alert'
+          : title.includes('Smile') || title.includes('Treatment') ? 'Crown'
+            : title.includes('Copilot') || title.includes('Sources') ? 'Copilot Safety'
+              : title.includes('Timeline') ? 'Sensitivity'
+                : null,
+  }));
+}
+
+function getPlacement(rect, tooltipWidth = 390, tooltipHeight = 320) {
+  if (!rect || typeof window === 'undefined') return { style: {}, placement: 'center' };
+  const margin = 18;
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  const spaces = {
+    right: viewportWidth - (rect.left + rect.width) - margin,
+    left: rect.left - margin,
+    bottom: viewportHeight - (rect.top + rect.height) - margin,
+    top: rect.top - margin,
+  };
+  const centeredLeft = Math.min(viewportWidth - tooltipWidth - margin, Math.max(margin, rect.left + rect.width / 2 - tooltipWidth / 2));
+  if (spaces.right >= tooltipWidth) return { placement: 'right', style: { left: rect.left + rect.width + margin, top: Math.min(viewportHeight - tooltipHeight - margin, Math.max(margin, rect.top + rect.height / 2 - tooltipHeight / 2)) } };
+  if (spaces.left >= tooltipWidth) return { placement: 'left', style: { left: rect.left - tooltipWidth - margin, top: Math.min(viewportHeight - tooltipHeight - margin, Math.max(margin, rect.top + rect.height / 2 - tooltipHeight / 2)) } };
+  if (spaces.bottom >= tooltipHeight) return { placement: 'bottom', style: { left: centeredLeft, top: rect.top + rect.height + margin } };
+  if (spaces.top >= tooltipHeight) return { placement: 'top', style: { left: centeredLeft, top: rect.top - tooltipHeight - margin } };
+  return { placement: 'center', style: { left: Math.max(margin, (viewportWidth - tooltipWidth) / 2), top: Math.max(margin, (viewportHeight - tooltipHeight) / 2) } };
 }
 
 function RoleSelector({ role, setRole, compact = false }) {
+  const renderRole = (id) => {
+    const meta = getRoleMeta(id);
+    const selected = role === id;
+    return (
+      <ScreenButton
+        aria-label={`${meta.title}${selected ? ', selected' : ''}`}
+        aria-selected={selected}
+        className={selected ? 'active' : ''}
+        key={id}
+        onClick={() => setRole(id)}
+        role="option"
+      >
+        <span className="role-icon"><Icon name={meta.icon} /></span>
+        <strong>{meta.title}</strong>
+        {!compact && <span>{meta.description}</span>}
+        {selected && <em><Icon name="check" />Selected</em>}
+      </ScreenButton>
+    );
+  };
   return (
-    <section className={`role-selector ${compact ? 'compact' : ''}`}>
-      {learningData.roles.map(([id, title, description]) => (
-        <ScreenButton className={role === id ? 'active' : ''} key={id} onClick={() => setRole(id)}>
-          <strong>{title}</strong>
-          {!compact && <span>{description}</span>}
-        </ScreenButton>
-      ))}
+    <section className={`role-selector ${compact ? 'compact' : ''}`} role="listbox" aria-label="Learning path roles">
+      {learningData.primaryRoles.map(renderRole)}
+      {!compact && (
+        <details className="more-roles">
+          <summary>More Learning Paths</summary>
+          <div>{learningData.moreRoles.map(renderRole)}</div>
+        </details>
+      )}
     </section>
   );
 }
 
 function OnboardingModal({ open, role, setRole, onClose, startTour, setScreen }) {
   if (!open) return null;
+  const selectedRole = getRoleMeta(role);
+  const preview = learningData.rolePreview[role] || learningData.rolePreview.general;
   return (
     <section className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <article className="welcome-modal">
-        <Badge tone="aqua">First-time onboarding</Badge>
-        <h1 id="welcome-title">Welcome to DentOS</h1>
-        <p>DentOS brings patient history, clinical workflows, patient education, practice operations, and AI-assisted tools into one connected workspace.</p>
-        <h2>Choose your role</h2>
-        <RoleSelector role={role} setRole={setRole} />
+        <header className="welcome-header">
+          <Badge tone="aqua">First-time onboarding</Badge>
+          <h1 id="welcome-title">Welcome to DentOS</h1>
+          <p>Choose your role so we can personalize your learning experience.</p>
+        </header>
+        <div className="welcome-grid">
+          <div>
+            <h2>Role Selection</h2>
+            <RoleSelector role={role} setRole={setRole} />
+          </div>
+          <aside className="role-preview" aria-live="polite">
+            <small>Selected learning path</small>
+            <h2><Icon name={selectedRole.icon} />{selectedRole.title}</h2>
+            <p>You will learn:</p>
+            <ul>{preview.map((item) => <li key={item}>{item}</li>)}</ul>
+          </aside>
+        </div>
         <div className="modal-actions">
           <ScreenButton onClick={() => { setScreen('dashboard'); onClose(); startTour('dashboard'); }}>Start Guided Tour</ScreenButton>
-          <ScreenButton onClick={() => setScreen('academy')}>Choose My Role</ScreenButton>
           <ScreenButton onClick={onClose}>Explore on My Own</ScreenButton>
-          <ScreenButton onClick={() => { setScreen('academy'); onClose(); }}>Watch Product Overview</ScreenButton>
-          <ScreenButton onClick={onClose}>Skip for Now</ScreenButton>
+          <ScreenButton className="text-link" onClick={() => { setScreen('academy'); onClose(); }}>Watch Product Overview</ScreenButton>
+          <ScreenButton className="text-link" onClick={onClose}>Skip for Now</ScreenButton>
         </div>
       </article>
     </section>
@@ -378,14 +556,16 @@ function TutorialLauncher({ screen, startTour }) {
   );
 }
 
-function GuidedTour({ activeTour, step, setStep, closeTour }) {
+function GuidedTour({ activeTour, step, setStep, closeTour, role = 'general' }) {
   const [rect, setRect] = useState(null);
-  const steps = activeTour ? getTutorialForScreen(activeTour) : [];
+  const [showContext, setShowContext] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const steps = useMemo(() => activeTour ? getTutorialForScreen(activeTour, role) : [], [activeTour, role]);
   const current = steps[step];
   useEffect(() => {
     if (!current) return undefined;
     const update = () => {
-      const target = document.querySelector(current[1]);
+      const target = document.querySelector(current.selector);
       if (!target) {
         setRect(null);
         return;
@@ -396,8 +576,16 @@ function GuidedTour({ activeTour, step, setStep, closeTour }) {
     };
     update();
     window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, [current]);
+    window.addEventListener('scroll', update, true);
+    return () => {
+      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', update, true);
+    };
+  }, [current?.selector]);
+  useEffect(() => {
+    setShowContext(false);
+    setCompleted(false);
+  }, [activeTour, step]);
   useEffect(() => {
     if (!activeTour) return undefined;
     const onKey = (event) => {
@@ -410,21 +598,61 @@ function GuidedTour({ activeTour, step, setStep, closeTour }) {
   }, [activeTour, closeTour, setStep, steps.length]);
   if (!activeTour || !current) return null;
   const complete = step === steps.length - 1;
-  const tooltipStyle = rect ? {
-    top: Math.min(window.innerHeight - 260, Math.max(24, rect.top + rect.height + 16)),
-    left: Math.min(window.innerWidth - 390, Math.max(16, rect.left)),
-  } : {};
+  const roleMeta = getRoleMeta(role);
+  const lessonName = activeTour === 'profile' ? 'Reviewing a Patient' : `${activeTour[0].toUpperCase()}${activeTour.slice(1)} Basics`;
+  const remaining = Math.max(0, steps.length - step - 1);
+  const progress = ((step + 1) / steps.length) * 100;
+  const placement = getPlacement(rect);
+  const completionItems = learningData.completion[activeTour] || ['Understand the module purpose', 'Find key actions', 'Know where review is required'];
+  const roleActions = learningData.roleActions[role] || learningData.roleActions.general;
+  const finishTour = () => {
+    const stored = JSON.parse(localStorage.getItem('dentos-tutorial-completions') || '{}');
+    localStorage.setItem('dentos-tutorial-completions', JSON.stringify({ ...stored, [activeTour]: true }));
+    setCompleted(true);
+  };
+  if (completed) {
+    return (
+      <section className="tour-layer" aria-label="Guided tutorial completion">
+        <article className="tour-tooltip completion" role="dialog" aria-modal="false" style={placement.style} data-placement={placement.placement}>
+          <Badge tone="aqua">Lesson complete</Badge>
+          <h2>{lessonName} Complete</h2>
+          <p>You now know how to use this module in the {roleMeta.title} learning path.</p>
+          <ul>{completionItems.map((item) => <li key={item}>{item}</li>)}</ul>
+          <small>Recommended next actions</small>
+          <div className="next-actions">{roleActions.slice(0, 3).map((action) => <Badge tone="lavender" key={action}>{action}</Badge>)}</div>
+          <div className="tour-actions">
+            <ScreenButton onClick={closeTour}>Continue to Recommended Lesson</ScreenButton>
+            <ScreenButton onClick={closeTour}>Return to Dashboard</ScreenButton>
+            <ScreenButton onClick={() => { setCompleted(false); setStep(0); }}>Review Lesson</ScreenButton>
+            <ScreenButton onClick={closeTour}>Explore on My Own</ScreenButton>
+          </div>
+        </article>
+      </section>
+    );
+  }
   return (
     <section className="tour-layer" aria-label="Guided tutorial">
       {rect && <div className="tour-highlight" style={{ top: rect.top - 8, left: rect.left - 8, width: rect.width + 16, height: rect.height + 16 }} />}
-      <article className="tour-tooltip" role="dialog" aria-modal="false" style={tooltipStyle}>
-        <small>Step {step + 1} of {steps.length}</small>
-        <h2>{current[0]}</h2>
-        <p>{current[2]}</p>
+      <article className="tour-tooltip" role="dialog" aria-modal="false" style={placement.style} data-placement={placement.placement}>
+        <div className="tour-header">
+          <small>{lessonName}</small>
+          <strong>Step {step + 1} of {steps.length}</strong>
+          <span>{remaining === 1 ? '1 step remaining' : `${remaining} steps remaining`}</span>
+          <div className="tour-progress" aria-label={`${Math.round(progress)} percent complete`}><i style={{ width: `${progress}%` }} /></div>
+        </div>
+        <Badge tone={current.contentType === 'AI Safety Guidance' ? 'warning' : 'aqua'}>{current.contentType}</Badge>
+        <h2>{current.title}</h2>
+        <p>{current.copy}</p>
+        {current.dentalContext && (
+          <div className="dental-context">
+            <ScreenButton onClick={() => setShowContext(!showContext)}>{showContext ? 'Hide Dental Context' : 'Show Dental Context'}</ScreenButton>
+            {showContext && <p><strong>Dental Context:</strong> {learningData.dentalContext[current.dentalContext]}</p>}
+          </div>
+        )}
         {complete && <strong>You are ready to use this DentOS module.</strong>}
         <div className="tour-actions">
           <ScreenButton onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}>Previous</ScreenButton>
-          <ScreenButton onClick={() => complete ? closeTour() : setStep(step + 1)}>{complete ? 'Finish' : 'Next'}</ScreenButton>
+          <ScreenButton onClick={() => complete ? finishTour() : setStep(step + 1)}>{complete ? 'Finish' : 'Next'}</ScreenButton>
           <ScreenButton onClick={closeTour}>Skip Tour</ScreenButton>
           <ScreenButton onClick={closeTour} aria-label="Exit tutorial"><Icon name="close" /></ScreenButton>
         </div>
@@ -744,7 +972,7 @@ function MobileNav({ screen, setScreen }) {
   );
 }
 
-function PresentationDemoControls({ active, step, setStep, exitDemo, setScreen, setProfileTab, startTour }) {
+function PresentationDemoControls({ active, step, setStep, exitDemo, setScreen, setProfileTab, startTour, role, setRole }) {
   if (!active) return null;
   const [, title, note] = demoJourney[step];
   const move = (nextStep) => {
@@ -759,6 +987,12 @@ function PresentationDemoControls({ active, step, setStep, exitDemo, setScreen, 
     <section className="demo-controls" aria-label="Presentation demo controls">
       <ScreenButton onClick={() => move(step - 1)} disabled={step === 0}><Icon name="chevron_left" />Previous</ScreenButton>
       <div><strong>Step {step + 1} of {demoJourney.length}</strong><span>Current Focus: {title}</span><em>{note}</em></div>
+      <label className="demo-role-select">
+        <span>Current View</span>
+        <select value={role} onChange={(event) => setRole(event.target.value)}>
+          {['dentist', 'front-desk', 'manager', 'insurance', 'general'].map((id) => <option value={id} key={id}>{getRoleMeta(id).title}</option>)}
+        </select>
+      </label>
       <ScreenButton onClick={() => move(step + 1)} disabled={step === demoJourney.length - 1}>Next<Icon name="chevron_right" /></ScreenButton>
       <ScreenButton onClick={() => startTour(demoJourney[step][0] === 'history' ? 'profile' : demoJourney[step][0])}>Show explanation</ScreenButton>
       <ScreenButton onClick={exitDemo}>Exit Demo</ScreenButton>
@@ -786,7 +1020,7 @@ function FloatingCopilot({ setScreen }) {
   );
 }
 
-function Shell({ screen, setScreen, startDemo, startTour, activeTour, tourStep, setTourStep, closeTour, openLearning, learningTopic, closeLearning, restartOnboarding, demoProps, children }) {
+function Shell({ screen, setScreen, startDemo, startTour, activeTour, tourStep, setTourStep, closeTour, openLearning, learningTopic, closeLearning, restartOnboarding, demoProps, role, setRole, children }) {
   return (
     <>
       <Sidebar screen={screen} setScreen={setScreen} />
@@ -795,11 +1029,11 @@ function Shell({ screen, setScreen, startDemo, startTour, activeTour, tourStep, 
         <div className="page-learning-bar"><TutorialLauncher screen={screen} startTour={startTour} /><ContextualHelpButton topic="Sensitivity" openLearning={openLearning} /></div>
         {children}
       </main>
-      <GuidedTour activeTour={activeTour} step={tourStep} setStep={setTourStep} closeTour={closeTour} />
+      <GuidedTour activeTour={activeTour} step={tourStep} setStep={setTourStep} closeTour={closeTour} role={role} />
       <ContextualLearningPanel topic={learningTopic} closePanel={closeLearning} />
       <FloatingCopilot setScreen={setScreen} />
       <MobileNav screen={screen} setScreen={setScreen} />
-      <PresentationDemoControls {...demoProps} setScreen={setScreen} startTour={startTour} />
+      <PresentationDemoControls {...demoProps} setScreen={setScreen} startTour={startTour} role={role} setRole={setRole} />
     </>
   );
 }
@@ -984,11 +1218,13 @@ function PatientExplanation({ mode }) {
 function LearningProgress({ role }) {
   const roleTitle = learningData.roles.find(([id]) => id === role)?.[1] || 'General Product Tour';
   const percent = Math.round((learningData.progress.completedLessons / learningData.progress.totalLessons) * 100);
+  const path = learningData.learningPaths[role] || learningData.learningPaths.general;
   return (
     <article className="panel learning-progress" data-tour="learning-path">
       <div className="panel-title"><div><small>Current learning path</small><h2>{roleTitle}</h2></div><Badge tone="aqua">{percent}% complete</Badge></div>
       <div className="learning-bar"><i style={{ width: `${percent}%` }} /></div>
       <p>{learningData.progress.completedLessons} of {learningData.progress.totalLessons} lessons completed. Recently viewed: {learningData.progress.recentLesson}.</p>
+      <div className="path-list">{path.map((item, index) => <span key={item}>{index + 1}. {item}</span>)}</div>
       <div className="badge-row">{learningData.badges.map((badge, index) => <Badge tone={index < 4 ? 'aqua' : 'neutral'} key={badge}>DentOS Completion Badge: {badge}</Badge>)}</div>
     </article>
   );
@@ -1272,6 +1508,8 @@ function App() {
   };
   const startDemo = () => { setDemoActive(true); setDemoStep(0); setProfileTab('Overview'); setScreen('dashboard'); };
   const shellProps = {
+    role,
+    setRole,
     startDemo,
     startTour,
     activeTour,
