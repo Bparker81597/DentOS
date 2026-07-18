@@ -25,6 +25,8 @@ The app is built with Vite and React, uses a Pages-safe `/DentOS/` base path, an
 - Live dashboard metrics with timestamps and current-status labels
 - Actionable daily brief, RecallFlow, ClaimAssist, and InsightHub workflow links
 - Presentation Demo controls, also available with `?demo=true`
+- DentOS Academy with role-based tutorials, dental fundamentals, treatment education, and completion badges
+- First-time onboarding, role selection, contextual learning, and page-level guided tours
 
 ## Local Development
 
@@ -44,6 +46,17 @@ Presentation mode:
 ```text
 http://127.0.0.1:5173/DentOS/?demo=true
 ```
+
+## Learning System
+
+Tutorial, role, lesson, dental term, treatment, help, and badge content is centralized in `learningData` inside `src/main.jsx`.
+
+Tutorial state uses browser `localStorage`:
+
+- `dentos-onboarding-complete`
+- `dentos-role`
+
+To add lessons or roles, extend the relevant arrays in `learningData`. To attach a tutorial step to UI, add a stable `data-tour="..."` attribute to the target component and reference it in `learningData.tutorials`.
 
 ## Production Build
 

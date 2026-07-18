@@ -206,6 +206,92 @@ const data = {
   ],
 };
 
+const learningData = {
+  roles: [
+    ['dentist', 'Dentist', 'Learn patient review, imaging, clinical history, SmileLens, treatment communication, and Copilot review workflows.'],
+    ['hygienist', 'Dental Hygienist', 'Learn hygiene workflows, patient education, timeline updates, and recall preparation.'],
+    ['assistant', 'Dental Assistant', 'Learn room preparation, imaging, chart updates, treatment support, clinical notes, and patient handoffs.'],
+    ['front-desk', 'Front Desk', 'Learn scheduling, check-in, patient communication, RecallFlow, balances, forms, and confirmations.'],
+    ['manager', 'Office Manager', 'Learn InsightHub, production, scheduling performance, claims, staff workflows, and operational opportunities.'],
+    ['insurance', 'Insurance Coordinator', 'Learn ClaimAssist, treatment estimates, missing documentation, authorizations, and claim follow-up.'],
+    ['new-team', 'New Team Member', 'Learn the DentOS basics and how the connected workspace fits together.'],
+    ['general', 'General Product Tour', 'Learn the full platform through a guided product overview.'],
+  ],
+  badges: ['DentOS Basics', 'Patient Workspace', 'Scheduling Essentials', 'SmileLens Guide', 'ClaimAssist Basics', 'RecallFlow Ready', 'Copilot Reviewer'],
+  progress: { completedLessons: 6, totalLessons: 10, completedTutorials: 4, currentPath: 'Front Desk Learning Path', recentLesson: 'Tooth #30 selected-tooth workflow' },
+  tutorials: {
+    dashboard: [
+      ['Daily Brief', '[data-tour="daily-brief"]', 'This is your DentOS Copilot Daily Brief. It summarizes actionable practice priorities using available schedule and workflow information.'],
+      ["Today's Patients", '[data-tour="todays-patients"]', 'Review upcoming patients, confirmation status, visit types, and relevant alerts.'],
+      ['Risks', '[data-tour="timeline"]', 'This area identifies possible workflow issues such as missing authorizations, cancellations, incomplete forms, or medical alerts.'],
+      ['Opportunities', '[data-tour="insighthub"]', 'Review open appointment time, overdue recalls, incomplete treatment follow-up, and other practice opportunities.'],
+      ['Practice Health', '[data-tour="practice-health"]', 'These metrics summarize production, scheduling, claims, and patient activity.'],
+      ['Copilot Review', '[data-tour="daily-brief"]', 'DentOS Copilot supports staff with summaries and draft actions. Final decisions remain with the dental team.'],
+    ],
+    profile: [
+      ['Patient Header', '[data-tour="patient-header"]', 'Review the patient identity, provider, insurance, next appointment, and communication actions.'],
+      ['Medical Alerts', '[data-tour="medical-alerts"]', 'Important medical information should be reviewed before treatment. DentOS displays recorded alerts but does not replace clinical verification.'],
+      ['Smile Score', '[data-tour="smile-score"]', 'This is a communication and engagement indicator within the prototype. It is not a medical diagnosis.'],
+      ['Timeline', '[data-tour="timeline"]', 'The timeline combines visits, reported concerns, imaging, treatment, communication, and insurance events.'],
+      ['Tooth #30', '[data-tour="dental-chart"]', 'Select a tooth to review related chart entries, history, imaging, symptoms, and treatment considerations.'],
+      ['DentOS Copilot', '[data-tour="copilot"]', 'Copilot summarizes information already present in the record and provides links to supporting sources.'],
+      ['Patient View', '[data-tour="patient-view"]', 'Switch to patient-friendly language to support treatment conversations.'],
+      ['Take-Home Summary', '[data-tour="patient-view"]', 'Generate an editable patient summary before sharing it through the patient portal.'],
+    ],
+    chart: [
+      ['Tooth Workspace', '[data-tour="tooth-workspace"]', 'Tooth #30 remains visible while chart status, imaging, notes, history, and treatment considerations stay connected.'],
+      ['Visualization', '[data-tour="tooth-visualization"]', 'Use the visualization to orient clinical and patient conversations. It is a communication layer, not a diagnosis.'],
+      ['Selected-Tooth Panel', '[data-tour="selected-tooth"]', 'Review existing chart entries, symptoms, imaging, and treatment status before taking action.'],
+      ['Review Controls', '[data-tour="selected-tooth"]', 'Actions like notes, comparison, SmileLens, and monitoring remain under staff control.'],
+    ],
+    smilelens: [
+      ['Large Tooth View', '[data-tour="smilelens-visual"]', 'SmileLens helps explain an area under review using calm visuals and editable patient language.'],
+      ['Treatment Comparison', '[data-tour="treatment-comparison"]', 'Compare treatment concepts visually. Options should be reviewed and customized by the dentist before presentation.'],
+      ['Education Mode', '[data-tour="education-mode"]', 'Training View explains how to present concepts, simplify terms, and keep estimates clear.'],
+      ['Take-Home Summary', '[data-tour="smilelens-actions"]', 'Generate or email an editable patient summary only after review.'],
+    ],
+    copilot: [
+      ['How Copilot Works', '[data-tour="copilot"]', 'Copilot summarizes available information. It does not diagnose, approve treatment, or submit final claims autonomously.'],
+      ['Sources', '[data-tour="copilot"]', 'Sources should be reviewed. Confidence reflects available support, not medical certainty.'],
+      ['Draft Control', '[data-tour="copilot"]', 'AI-generated documentation remains a draft until edited and approved by an authorized user.'],
+    ],
+    analytics: [
+      ['Insight Stories', '[data-tour="insighthub"]', 'InsightHub turns practice data into evidence, suggested action, and expected outcome.'],
+      ['Operational Follow-up', '[data-tour="insighthub"]', 'Each insight links back to the relevant workflow so the team knows what to do next.'],
+    ],
+    patients: [
+      ['RecallFlow', '[data-tour="recallflow"]', 'RecallFlow helps staff review due patients, communication status, and follow-up actions while respecting preferences.'],
+      ['Patient List', '[data-tour="patient-list"]', 'Use status, visit context, and alerts to decide who needs attention.'],
+    ],
+    portal: [
+      ['Patient Portal', '[data-tour="patient-portal"]', 'The portal preview shows editable take-home education and next steps before sharing with the patient.'],
+    ],
+    academy: [
+      ['Learning Path', '[data-tour="learning-path"]', 'DentOS Academy organizes role-based learning, product tutorials, and dental fundamentals.'],
+      ['Dental Terms', '[data-tour="dental-fundamentals"]', 'Search plain-language dental terminology without leaving the DentOS visual system.'],
+      ['Treatment Library', '[data-tour="treatment-library"]', 'Review patient-friendly treatment education with careful language and workflow context.'],
+    ],
+  },
+  terms: [
+    ['Enamel', 'The hard outer surface of a tooth.', 'Staff context: often referenced when discussing wear, chips, sensitivity, or restorations.', 'Patient explanation: enamel protects the tooth, like a strong outer shell.', 'Dental Chart, SmileLens'],
+    ['Dentin', 'The layer beneath enamel.', 'Staff context: may be discussed when sensitivity is reported or a restoration is reviewed.', 'Patient explanation: dentin can feel sensitive when exposed or irritated.', 'SmileLens, Patient Timeline'],
+    ['Pulp', 'The soft inner tooth area containing nerves and blood vessels.', 'Staff context: referenced in education around symptoms and treatment conversations.', 'Patient explanation: the center of the tooth can be sensitive and is reviewed by your dentist.', 'Tooth Workspace'],
+    ['Crown', 'The visible part of a tooth or a restoration that covers part of a tooth.', 'Staff context: a crown may be discussed after clinical evaluation.', 'Patient explanation: a crown is like a protective cover your dentist may consider.', 'SmileLens, Treatment Library'],
+    ['Sensitivity', 'A patient-reported feeling such as discomfort to cold, pressure, or sweets.', 'Staff context: document as reported and connect it to clinical review.', 'Patient explanation: sensitivity is a signal your dentist may want to evaluate.', 'Patient Workspace'],
+    ['Restoration', 'A dental repair such as a filling or crown.', 'Staff context: review existing restorations when evaluating a tooth.', 'Patient explanation: a restoration is previous dental work used to repair or protect a tooth.', 'Dental Chart'],
+    ['Occlusion', 'How upper and lower teeth meet when biting.', 'Staff context: may be relevant to comfort, wear, and restoration planning.', 'Patient explanation: this means how your bite comes together.', 'SmileLens'],
+  ],
+  treatments: [
+    ['Dental filling', 'A restoration often used to repair a small area of tooth structure.', 'Usually one visit', 'Your dentist may discuss a filling after evaluating the tooth. Recovery varies by patient.', 'Related: chart notes, SmileLens explanation, claim documentation.'],
+    ['Crown', 'A protective restoration that may cover a tooth after evaluation.', 'Often two visits', 'A crown may be considered to protect a tooth long term. Treatment depends on clinical evaluation.', 'Related: SmileLens comparison, insurance estimate, ClaimAssist.'],
+    ['Root canal', 'A treatment concept involving the inner part of a tooth.', 'Varies', 'Your dentist may discuss this when symptoms and records suggest more evaluation is needed.', 'Related: imaging references and patient education.'],
+    ['Dental implant', 'A replacement option for a missing tooth area.', 'Multiple visits', 'Implant planning depends on clinical evaluation and patient-specific factors.', 'Related: treatment library and insurance documentation.'],
+    ['Deep cleaning', 'A periodontal treatment concept for gum health.', 'Often staged', 'Your dental team may discuss this when gum measurements and records support it.', 'Related: hygiene notes and recall planning.'],
+    ['Routine cleaning', 'Preventive hygiene care.', 'One visit', 'Routine cleaning supports ongoing oral health and recall workflows.', 'Related: RecallFlow and patient timeline.'],
+  ],
+  helpArticles: ['Start Guided Tour', 'Learn This Page', 'How DentOS Copilot Works', 'Tooth numbering basics', 'Claim narrative basics', 'RecallFlow communication preferences', 'Keyboard shortcuts', 'Restart Onboarding'],
+};
+
 const navItems = [
   ['dashboard', 'Dashboard', 'dashboard'],
   ['group', 'Patients', 'patients'],
@@ -217,6 +303,7 @@ const navItems = [
   ['payments', 'ClaimAssist', 'dashboard'],
   ['analytics', 'InsightHub', 'analytics'],
   ['auto_awesome', 'DentOS Copilot', 'copilot'],
+  ['school', 'DentOS Academy', 'academy'],
 ];
 
 function Icon({ name, fill = false }) {
@@ -241,6 +328,130 @@ function ConfidenceBadge() {
 
 function ReviewRequiredBadge() {
   return <Badge tone="warning">Clinician review required</Badge>;
+}
+
+function getTutorialForScreen(screen) {
+  if (screen === 'history') return learningData.tutorials.profile;
+  return learningData.tutorials[screen] || learningData.tutorials.dashboard;
+}
+
+function RoleSelector({ role, setRole, compact = false }) {
+  return (
+    <section className={`role-selector ${compact ? 'compact' : ''}`}>
+      {learningData.roles.map(([id, title, description]) => (
+        <ScreenButton className={role === id ? 'active' : ''} key={id} onClick={() => setRole(id)}>
+          <strong>{title}</strong>
+          {!compact && <span>{description}</span>}
+        </ScreenButton>
+      ))}
+    </section>
+  );
+}
+
+function OnboardingModal({ open, role, setRole, onClose, startTour, setScreen }) {
+  if (!open) return null;
+  return (
+    <section className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <article className="welcome-modal">
+        <Badge tone="aqua">First-time onboarding</Badge>
+        <h1 id="welcome-title">Welcome to DentOS</h1>
+        <p>DentOS brings patient history, clinical workflows, patient education, practice operations, and AI-assisted tools into one connected workspace.</p>
+        <h2>Choose your role</h2>
+        <RoleSelector role={role} setRole={setRole} />
+        <div className="modal-actions">
+          <ScreenButton onClick={() => { setScreen('dashboard'); onClose(); startTour('dashboard'); }}>Start Guided Tour</ScreenButton>
+          <ScreenButton onClick={() => setScreen('academy')}>Choose My Role</ScreenButton>
+          <ScreenButton onClick={onClose}>Explore on My Own</ScreenButton>
+          <ScreenButton onClick={() => { setScreen('academy'); onClose(); }}>Watch Product Overview</ScreenButton>
+          <ScreenButton onClick={onClose}>Skip for Now</ScreenButton>
+        </div>
+      </article>
+    </section>
+  );
+}
+
+function TutorialLauncher({ screen, startTour }) {
+  return (
+    <ScreenButton className="learn-page" onClick={() => startTour(screen)}>
+      <Icon name="school" />Learn This Page
+    </ScreenButton>
+  );
+}
+
+function GuidedTour({ activeTour, step, setStep, closeTour }) {
+  const [rect, setRect] = useState(null);
+  const steps = activeTour ? getTutorialForScreen(activeTour) : [];
+  const current = steps[step];
+  useEffect(() => {
+    if (!current) return undefined;
+    const update = () => {
+      const target = document.querySelector(current[1]);
+      if (!target) {
+        setRect(null);
+        return;
+      }
+      const bounds = target.getBoundingClientRect();
+      setRect({ top: bounds.top, left: bounds.left, width: bounds.width, height: bounds.height });
+      target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [current]);
+  useEffect(() => {
+    if (!activeTour) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') closeTour();
+      if (event.key === 'ArrowRight') setStep((value) => Math.min(value + 1, steps.length - 1));
+      if (event.key === 'ArrowLeft') setStep((value) => Math.max(value - 1, 0));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeTour, closeTour, setStep, steps.length]);
+  if (!activeTour || !current) return null;
+  const complete = step === steps.length - 1;
+  const tooltipStyle = rect ? {
+    top: Math.min(window.innerHeight - 260, Math.max(24, rect.top + rect.height + 16)),
+    left: Math.min(window.innerWidth - 390, Math.max(16, rect.left)),
+  } : {};
+  return (
+    <section className="tour-layer" aria-label="Guided tutorial">
+      {rect && <div className="tour-highlight" style={{ top: rect.top - 8, left: rect.left - 8, width: rect.width + 16, height: rect.height + 16 }} />}
+      <article className="tour-tooltip" role="dialog" aria-modal="false" style={tooltipStyle}>
+        <small>Step {step + 1} of {steps.length}</small>
+        <h2>{current[0]}</h2>
+        <p>{current[2]}</p>
+        {complete && <strong>You are ready to use this DentOS module.</strong>}
+        <div className="tour-actions">
+          <ScreenButton onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}>Previous</ScreenButton>
+          <ScreenButton onClick={() => complete ? closeTour() : setStep(step + 1)}>{complete ? 'Finish' : 'Next'}</ScreenButton>
+          <ScreenButton onClick={closeTour}>Skip Tour</ScreenButton>
+          <ScreenButton onClick={closeTour} aria-label="Exit tutorial"><Icon name="close" /></ScreenButton>
+        </div>
+      </article>
+    </section>
+  );
+}
+
+function ContextualLearningPanel({ topic, closePanel }) {
+  if (!topic) return null;
+  const term = learningData.terms.find(([name]) => name === topic) || learningData.terms[4];
+  return (
+    <aside className="learning-panel" role="complementary" aria-label="Contextual learning panel">
+      <div className="panel-title"><div><small>Contextual Learning</small><h2>{term[0]}</h2></div><ScreenButton onClick={closePanel} aria-label="Close contextual learning"><Icon name="close" /></ScreenButton></div>
+      <p><strong>Simple definition:</strong> {term[1]}</p>
+      <p><strong>Clinical context:</strong> {term[2]}</p>
+      <p><strong>Patient-friendly explanation:</strong> {term[3]}</p>
+      <div className="diagram-placeholder"><Icon name="dentistry" /><span>Diagram placeholder</span></div>
+      <Badge tone="aqua">Relevant role: clinical team</Badge>
+      <Badge tone="lavender">Related module: {term[4]}</Badge>
+      <p className="learning-disclaimer">This educational content supports product training and patient communication. It does not replace clinical education, professional judgment, diagnosis, or treatment planning.</p>
+    </aside>
+  );
+}
+
+function ContextualHelpButton({ topic = 'Sensitivity', openLearning }) {
+  return <ScreenButton className="context-help" onClick={() => openLearning(topic)}><Icon name="help" />What does this mean?</ScreenButton>;
 }
 
 function AIProvenancePanel({ sources = data.copilotSources }) {
@@ -271,6 +482,22 @@ function PatientViewToggle({ mode, setMode }) {
   );
 }
 
+function EducationModeToggle({ mode, setMode }) {
+  return (
+    <div className="segmented" role="tablist" aria-label="SmileLens education mode" data-tour="education-mode">
+      {[
+        ['clinician', 'Clinician View'],
+        ['patient', 'Patient View'],
+        ['training', 'Training View'],
+      ].map(([id, label]) => (
+        <ScreenButton aria-selected={mode === id} className={mode === id ? 'active' : ''} key={id} onClick={() => setMode(id)} role="tab">
+          {label}
+        </ScreenButton>
+      ))}
+    </div>
+  );
+}
+
 function CopilotInsightCard({ compact = false, onOpenChart, onOpenTimeline }) {
   const [status, setStatus] = useState('AI-assisted observation');
   const [dismissed, setDismissed] = useState(false);
@@ -289,7 +516,7 @@ function CopilotInsightCard({ compact = false, onOpenChart, onOpenTimeline }) {
     );
   }
   return (
-    <article className={`copilot-card ${compact ? 'compact' : ''}`}>
+    <article className={`copilot-card ${compact ? 'compact' : ''}`} data-tour="copilot">
       <div className="copilot-head">
         <span className="round-icon thinking"><Icon name="hub" /></span>
         <div>
@@ -324,7 +551,7 @@ function CopilotInsightCard({ compact = false, onOpenChart, onOpenTimeline }) {
 
 function LiveMetricCard({ metric }) {
   return (
-    <article className="metric live-metric">
+    <article className="metric live-metric" data-tour="practice-health">
       <span className="tile-icon"><Icon name={metric.icon} fill={metric.icon === 'sync'} /></span>
       <small><i />{metric.status}</small>
       <p>{metric.label}</p>
@@ -344,7 +571,7 @@ function DailyBrief({ setScreen }) {
     ['Open Copilot', 'copilot'],
   ];
   return (
-    <article className="panel daily-brief">
+    <article className="panel daily-brief" data-tour="daily-brief">
       <div className="panel-title">
         <div>
           <small>Powered by Nova Intelligence</small>
@@ -384,7 +611,7 @@ function PatientTimeline({ filter, setFilter, compact = false, replay = false })
     return () => window.clearInterval(timer);
   }, [replay]);
   return (
-    <article className={`panel timeline-panel ${compact ? 'compact' : ''} ${replay ? 'clinical-replay' : ''}`}>
+    <article className={`panel timeline-panel ${compact ? 'compact' : ''} ${replay ? 'clinical-replay' : ''}`} data-tour="timeline">
       <div className="panel-title">
         <div><h2>{replay ? 'Clinical Replay' : 'Patient Timeline'}</h2><p>{replay ? 'The patient story unfolds around tooth #30.' : `Chronological history for ${data.patient.name}`}</p></div>
         {compact && <ScreenButton className="text-action">View Full Timeline</ScreenButton>}
@@ -449,7 +676,30 @@ function Sidebar({ screen, setScreen }) {
   );
 }
 
-function TopBar({ setScreen, startDemo }) {
+function HelpMenu({ setScreen, startTour, restartOnboarding }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="notification-wrap">
+      <ScreenButton aria-label="Help" onClick={() => setOpen(!open)}><Icon name="help" /></ScreenButton>
+      {open && (
+        <section className="help-menu">
+          <h3>Help Center</h3>
+          <label><Icon name="search" /><input placeholder="Search help, terms, treatments..." aria-label="Search help" /></label>
+          {learningData.helpArticles.map((article) => (
+            <ScreenButton key={article} onClick={() => {
+              if (article === 'DentOS Academy') setScreen('academy');
+              if (article === 'Start Guided Tour' || article === 'Learn This Page') startTour('dashboard');
+              if (article === 'Restart Onboarding') restartOnboarding();
+            }}>{article}</ScreenButton>
+          ))}
+          <ScreenButton onClick={() => setScreen('academy')}>DentOS Academy</ScreenButton>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function TopBar({ setScreen, startDemo, startTour, restartOnboarding }) {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   return (
     <header className="top-bar">
@@ -468,7 +718,7 @@ function TopBar({ setScreen, startDemo }) {
           <ScreenButton aria-label="Notifications" onClick={() => setNotificationsOpen(!notificationsOpen)}><Icon name="notifications" /></ScreenButton>
           {notificationsOpen && <section className="notification-center"><h3>Notifications</h3><p>Sarah Johnson checked in for crown evaluation prep.</p><p>ClaimAssist needs one attachment reviewed.</p></section>}
         </div>
-        <ScreenButton aria-label="Help"><Icon name="help" /></ScreenButton>
+        <HelpMenu setScreen={setScreen} startTour={startTour} restartOnboarding={restartOnboarding} />
         <ScreenButton className="demo-pill" onClick={startDemo}><Icon name="play_circle" />Presentation Demo</ScreenButton>
         <ScreenButton className="primary-pill" onClick={() => setScreen('patients')}><Icon name="add" />Add New Patient</ScreenButton>
         <div className="user"><span><strong>Dr. Smith</strong><small>Lead Clinician</small></span><img alt="Dr. Smith" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=160&q=80" /></div>
@@ -494,7 +744,7 @@ function MobileNav({ screen, setScreen }) {
   );
 }
 
-function PresentationDemoControls({ active, step, setStep, exitDemo, setScreen, setProfileTab }) {
+function PresentationDemoControls({ active, step, setStep, exitDemo, setScreen, setProfileTab, startTour }) {
   if (!active) return null;
   const [, title, note] = demoJourney[step];
   const move = (nextStep) => {
@@ -510,6 +760,7 @@ function PresentationDemoControls({ active, step, setStep, exitDemo, setScreen, 
       <ScreenButton onClick={() => move(step - 1)} disabled={step === 0}><Icon name="chevron_left" />Previous</ScreenButton>
       <div><strong>Step {step + 1} of {demoJourney.length}</strong><span>Current Focus: {title}</span><em>{note}</em></div>
       <ScreenButton onClick={() => move(step + 1)} disabled={step === demoJourney.length - 1}>Next<Icon name="chevron_right" /></ScreenButton>
+      <ScreenButton onClick={() => startTour(demoJourney[step][0] === 'history' ? 'profile' : demoJourney[step][0])}>Show explanation</ScreenButton>
       <ScreenButton onClick={exitDemo}>Exit Demo</ScreenButton>
     </section>
   );
@@ -535,15 +786,20 @@ function FloatingCopilot({ setScreen }) {
   );
 }
 
-function Shell({ screen, setScreen, startDemo, demoProps, children }) {
+function Shell({ screen, setScreen, startDemo, startTour, activeTour, tourStep, setTourStep, closeTour, openLearning, learningTopic, closeLearning, restartOnboarding, demoProps, children }) {
   return (
     <>
       <Sidebar screen={screen} setScreen={setScreen} />
-      <TopBar setScreen={setScreen} startDemo={startDemo} />
-      <main className={`content ${demoProps?.active ? 'presentation-mode' : ''}`}>{children}</main>
+      <TopBar setScreen={setScreen} startDemo={startDemo} startTour={startTour} restartOnboarding={restartOnboarding} />
+      <main className={`content ${demoProps?.active ? 'presentation-mode' : ''}`}>
+        <div className="page-learning-bar"><TutorialLauncher screen={screen} startTour={startTour} /><ContextualHelpButton topic="Sensitivity" openLearning={openLearning} /></div>
+        {children}
+      </main>
+      <GuidedTour activeTour={activeTour} step={tourStep} setStep={setTourStep} closeTour={closeTour} />
+      <ContextualLearningPanel topic={learningTopic} closePanel={closeLearning} />
       <FloatingCopilot setScreen={setScreen} />
       <MobileNav screen={screen} setScreen={setScreen} />
-      <PresentationDemoControls {...demoProps} setScreen={setScreen} />
+      <PresentationDemoControls {...demoProps} setScreen={setScreen} startTour={startTour} />
     </>
   );
 }
@@ -607,9 +863,9 @@ function Dashboard(props) {
           ['trending_up', "Today's Opportunities", 'Fill one 45-minute opening'],
         ].map(([icon, title, text]) => <article className="panel" key={title}><Icon name={icon} /><div><h2>{title}</h2><p>{text}</p></div></article>)}
       </section>
-      <section className="metric-grid">{data.metrics.map((metric) => <LiveMetricCard metric={metric} key={metric.label} />)}</section>
+      <section className="metric-grid" data-tour="practice-health">{data.metrics.map((metric) => <LiveMetricCard metric={metric} key={metric.label} />)}</section>
       <section className="dashboard-focus-grid">
-        <section className="focus-column">
+        <section className="focus-column" data-tour="todays-patients">
           <h2>Today's Patients</h2>
           <article className="panel table-panel appointments">
             <div className="panel-title"><h2>Schedule flow</h2><ScreenButton aria-label="Filter schedule"><Icon name="filter_list" /></ScreenButton></div>
@@ -636,8 +892,8 @@ function Patients({ setScreen, shellProps }) {
   return (
     <Shell screen="patients" setScreen={setScreen} {...shellProps}>
       <header className="page-row"><div><h1>Patient Directory</h1><p>Manage and monitor 1,248 active clinical records</p></div><div className="chips">{['All Patients', 'Active', 'Inactive', 'Overdue', 'High Priority'].map((chip, i) => <ScreenButton className={i === 0 ? 'selected' : ''} key={chip}>{chip}</ScreenButton>)}</div></header>
-      <section className="insight-bar"><Icon name="auto_awesome" fill /><div><strong>DentOS Copilot</strong><p><b>Powered by Nova Intelligence.</b> 8 patients are due for recall follow-up, including 3 who responded to recent reminders.</p></div><ScreenButton onClick={() => setScreen('patients')}>Open RecallFlow</ScreenButton></section>
-      <section className="panel table-panel patient-table">
+      <section className="insight-bar" data-tour="recallflow"><Icon name="auto_awesome" fill /><div><strong>DentOS Copilot</strong><p><b>Powered by Nova Intelligence.</b> 8 patients are due for recall follow-up, including 3 who responded to recent reminders.</p></div><ScreenButton onClick={() => setScreen('patients')}>Open RecallFlow</ScreenButton></section>
+      <section className="panel table-panel patient-table" data-tour="patient-list">
         <table>
           <thead><tr><th>Patient Details</th><th>Status & Alerts</th><th>Visits</th><th>Clinical Context</th><th>Outstanding</th><th>Actions</th></tr></thead>
           <tbody>{data.patients.map((patient) => (
@@ -662,7 +918,7 @@ function Profile({ setScreen, shellProps, profileTab, setProfileTab }) {
   const [timelineFilter, setTimelineFilter] = useState('All activity');
   return (
     <Shell screen="profile" setScreen={setScreen} {...shellProps}>
-      <section className="patient-hero patient-hero-premium panel">
+      <section className="patient-hero patient-hero-premium panel" data-tour="patient-header">
         <img alt={data.patient.name} src={data.patient.photo} />
         <div>
           <div className="patient-title-row">
@@ -684,7 +940,7 @@ function Profile({ setScreen, shellProps, profileTab, setProfileTab }) {
       ) : (
         <>
           <section className="quick-metrics">
-            <article className="panel score"><small>Smile Score</small><strong>{data.patient.smileScore}</strong><span>Stable, improved since last visit</span><i /></article>
+            <article className="panel score" data-tour="smile-score"><small>Smile Score</small><strong>{data.patient.smileScore}</strong><span>Stable, improved since last visit</span><i /></article>
             <article className="panel"><small>Balance</small><strong>{data.patient.balance}</strong><span>Estimated patient portion</span></article>
             <article className="panel"><small>Next Visit</small><strong>2:00 PM</strong><span>Crown evaluation</span></article>
             <article className="panel alert-metric"><small>Medical Alerts</small><strong>2</strong><span>Penicillin allergy, asthma</span></article>
@@ -693,11 +949,11 @@ function Profile({ setScreen, shellProps, profileTab, setProfileTab }) {
           <div className="patient-main">
             <PatientTimeline filter={timelineFilter} setFilter={setTimelineFilter} />
             <DentalChartPreview setScreen={setScreen} />
-            <article className="panel treatment-summary"><div className="panel-title"><h2>Treatment</h2><ScreenButton onClick={() => setScreen('smilelens')}>Open SmileLens</ScreenButton></div><p>{data.patient.plan}. Treatment is under consideration and remains clinician-reviewed.</p><div className="status-stack"><Badge tone="lavender">Crown evaluation</Badge><Badge tone="warning">Not finalized</Badge><Badge tone="aqua">Patient-friendly summary available</Badge></div></article>
+            <article className="panel treatment-summary" data-tour="patient-view"><div className="panel-title"><h2>Treatment</h2><ScreenButton onClick={() => setScreen('smilelens')}>Open SmileLens</ScreenButton></div><p>{data.patient.plan}. Treatment is under consideration and remains clinician-reviewed.</p><div className="status-stack"><Badge tone="lavender">Crown evaluation</Badge><Badge tone="warning">Not finalized</Badge><Badge tone="aqua">Patient-friendly summary available</Badge></div></article>
             <article className="panel imaging-preview"><div className="panel-title"><h2>Imaging Preview</h2><ScreenButton onClick={() => setScreen('chart')}>Review</ScreenButton></div><div className="image-row">{data.imaging.map((image) => <figure key={image.title}><img alt={image.title} src={image.src} /><figcaption>{image.title}<span>{image.date}</span></figcaption></figure>)}</div></article>
           </div>
           <aside className="patient-aside">
-            <InfoPanel title="Medical Alerts" icon="warning" alert items={data.patient.alerts} />
+            <div data-tour="medical-alerts"><InfoPanel title="Medical Alerts" icon="warning" alert items={data.patient.alerts} /></div>
             <CopilotInsightCard compact onOpenChart={() => setScreen('chart')} onOpenTimeline={() => setProfileTab('History')} />
             <InfoPanel title="Insurance" icon="payments" items={['Delta Dental PPO', 'Estimated coverage placeholder', 'Authorization review may be needed']} />
             <InfoPanel title="Upcoming Tasks" icon="task_alt" items={['Review imaging with Dr. Smith', 'Prepare patient-friendly explanation', 'Confirm insurance estimate']} />
@@ -725,17 +981,59 @@ function PatientExplanation({ mode }) {
   );
 }
 
+function LearningProgress({ role }) {
+  const roleTitle = learningData.roles.find(([id]) => id === role)?.[1] || 'General Product Tour';
+  const percent = Math.round((learningData.progress.completedLessons / learningData.progress.totalLessons) * 100);
+  return (
+    <article className="panel learning-progress" data-tour="learning-path">
+      <div className="panel-title"><div><small>Current learning path</small><h2>{roleTitle}</h2></div><Badge tone="aqua">{percent}% complete</Badge></div>
+      <div className="learning-bar"><i style={{ width: `${percent}%` }} /></div>
+      <p>{learningData.progress.completedLessons} of {learningData.progress.totalLessons} lessons completed. Recently viewed: {learningData.progress.recentLesson}.</p>
+      <div className="badge-row">{learningData.badges.map((badge, index) => <Badge tone={index < 4 ? 'aqua' : 'neutral'} key={badge}>DentOS Completion Badge: {badge}</Badge>)}</div>
+    </article>
+  );
+}
+
+function LessonCard({ title, description, action = 'Open lesson' }) {
+  return <article className="lesson-card"><h3>{title}</h3><p>{description}</p><ScreenButton>{action}</ScreenButton></article>;
+}
+
+function DentalTermCard({ term }) {
+  return (
+    <article className="lesson-card dental-term">
+      <h3>{term[0]}</h3>
+      <p><strong>Definition:</strong> {term[1]}</p>
+      <p><strong>Staff:</strong> {term[2]}</p>
+      <p><strong>Patient:</strong> {term[3]}</p>
+      <div className="diagram-placeholder"><Icon name="dentistry" /><span>Simple diagram placeholder</span></div>
+      <Badge tone="lavender">Related screens: {term[4]}</Badge>
+    </article>
+  );
+}
+
+function TreatmentLesson({ treatment }) {
+  return (
+    <article className="lesson-card treatment-lesson">
+      <h3>{treatment[0]}</h3>
+      <p><strong>What it is:</strong> {treatment[1]}</p>
+      <p><strong>Typical workflow:</strong> {treatment[2]}</p>
+      <p>{treatment[3]}</p>
+      <small>{treatment[4]}</small>
+    </article>
+  );
+}
+
 function InfoPanel({ title, icon, items, alert = false }) {
   return <article className={`panel info-panel ${alert ? 'danger' : ''}`}><h2><Icon name={icon} fill={alert} />{title}</h2>{items.map((item) => <p key={item}>{item}</p>)}</article>;
 }
 
 function DentalChartPreview({ setScreen }) {
-  return <article className="panel odontogram-preview"><div className="panel-title"><h2>Digital Dental Chart</h2><ScreenButton onClick={() => setScreen('chart')}>Open Chart</ScreenButton></div><div className="teeth-simple">{[1, 2, 3, '...', 16, 32, 31, 30, '...', 17].map((tooth, index) => <ScreenButton className={tooth === 30 ? 'under-review' : tooth === 3 ? 'filled' : ''} key={`${tooth}-${index}`}>{tooth}</ScreenButton>)}</div></article>;
+  return <article className="panel odontogram-preview" data-tour="dental-chart"><div className="panel-title"><h2>Digital Dental Chart</h2><ScreenButton onClick={() => setScreen('chart')}>Open Chart</ScreenButton></div><div className="teeth-simple">{[1, 2, 3, '...', 16, 32, 31, 30, '...', 17].map((tooth, index) => <ScreenButton className={tooth === 30 ? 'under-review' : tooth === 3 ? 'filled' : ''} key={`${tooth}-${index}`}>{tooth}</ScreenButton>)}</div></article>;
 }
 
 function SelectedToothPanel({ setScreen }) {
   return (
-    <article className="panel tooth-detail">
+    <article className="panel tooth-detail" data-tour="selected-tooth">
       <div className="panel-title"><div><small>Tooth #30</small><h2>Selected-Tooth Clinical Viewer</h2></div><Icon name="dentistry" fill /></div>
       <div className="status-stack"><Badge tone="aqua">Existing restoration</Badge><Badge tone="warning">Sensitivity reported</Badge><Badge tone="lavender">Under evaluation</Badge><Badge>Treatment not finalized</Badge></div>
       <div className="tooth-facts">
@@ -769,7 +1067,7 @@ function ToothVisualization() {
   const [zoom, setZoom] = useState(1);
   const [rotated, setRotated] = useState(false);
   return (
-    <article className="panel tooth-visualization cinematic-tooth">
+    <article className="panel tooth-visualization cinematic-tooth" data-tour="tooth-visualization">
       <div className="panel-title"><div><h2>Tooth #30 Visualization</h2><p>Interactive mock component ready for future 3D integration</p></div><PatientViewToggle mode={view} setMode={setView} /></div>
       <div className={`tooth-stage ${rotated ? 'rotated' : ''}`} aria-label="3D-style selected tooth visualization">
         <div className="model-shell" style={{ transform: `scale(${zoom}) rotateY(${rotated ? 28 : -14}deg) rotateX(8deg)` }}>
@@ -800,7 +1098,7 @@ function Chart({ setScreen, shellProps }) {
   const lower = [32, 31, 30, 29, '28-17'];
   return (
     <Shell screen="chart" setScreen={setScreen} {...shellProps}>
-      <section className="chart-workspace connected-tooth-workspace">
+      <section className="chart-workspace connected-tooth-workspace" data-tour="tooth-workspace">
         <article className="panel chart-header connected-header"><div><Badge tone="aqua">Sarah Johnson</Badge><h1>Tooth #30 clinical workspace</h1><p>The selected tooth remains visible while notes, imaging, and treatment considerations stay connected to the patient story.</p></div><div><ScreenButton><Icon name="add" />Add Finding</ScreenButton><ScreenButton onClick={() => setScreen('smilelens')}>Open SmileLens</ScreenButton></div></article>
         <div className="chart-main">
           <ToothVisualization />
@@ -819,7 +1117,7 @@ function Tooth({ tooth, selected = false }) {
 
 function InsightHub({ compact = false, setScreen }) {
   return (
-    <article className={`panel insight-hub ${compact ? 'compact' : ''}`}>
+    <article className={`panel insight-hub ${compact ? 'compact' : ''}`} data-tour="insighthub">
       <div className="panel-title"><div><h2>InsightHub Analytics</h2><p>Executive-ready stories that answer: so what?</p></div></div>
       <div className="insight-grid">{data.analytics.map(([icon, title, metric, explanation, action, module]) => <ActionableInsightCard action={action} explanation={explanation} icon={icon} key={title} metric={metric} module={module} setScreen={setScreen} title={title} />)}</div>
     </article>
@@ -840,16 +1138,67 @@ function CopilotWorkspace({ setScreen, shellProps }) {
   );
 }
 
+function AcademyDashboard({ setScreen, shellProps, role, setRole }) {
+  const [query, setQuery] = useState('');
+  const filteredTerms = learningData.terms.filter((term) => term.join(' ').toLowerCase().includes(query.toLowerCase()));
+  const filteredTreatments = learningData.treatments.filter((treatment) => treatment.join(' ').toLowerCase().includes(query.toLowerCase()));
+  return (
+    <Shell screen="academy" setScreen={setScreen} {...shellProps}>
+      <header className="page-head academy-hero">
+        <Badge tone="aqua">DentOS Academy</Badge>
+        <h1>Learn DentOS while you work.</h1>
+        <p>Role-based product tutorials, dental fundamentals, patient communication guidance, and workflow education live inside the platform.</p>
+      </header>
+      <section className="academy-grid">
+        <LearningProgress role={role} />
+        <article className="panel academy-role-card">
+          <div className="panel-title"><div><small>Personalize learning</small><h2>Choose your role</h2></div></div>
+          <RoleSelector role={role} setRole={setRole} compact />
+          <p>Role changes personalize tutorials, shortcuts, suggested actions, and learning paths. Major prototype features remain visible.</p>
+        </article>
+        <article className="panel help-search">
+          <h2>Search Help</h2>
+          <label><Icon name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search tutorials, dental terms, treatments..." /></label>
+          <div>{learningData.helpArticles.map((article) => <Badge key={article}>{article}</Badge>)}</div>
+        </article>
+        <section className="panel academy-section">
+          <h2>Getting Started</h2>
+          <div className="lesson-grid">
+            <LessonCard title="DentOS Basics" description="Understand dashboard priorities, patient workspace, Copilot review, SmileLens, RecallFlow, and InsightHub." />
+            <LessonCard title="Role-Based Learning Paths" description="Follow tutorials tailored to dentists, hygienists, assistants, front desk, managers, and insurance teams." />
+            <LessonCard title="Completed Lessons" description="Track DentOS product completion badges. These are product badges, not professional dental certifications." />
+          </div>
+        </section>
+        <section className="panel academy-section" data-tour="dental-fundamentals">
+          <h2>Dental Fundamentals</h2>
+          <p className="learning-disclaimer">Educational content supports product training and patient communication. It does not replace clinical education, professional judgment, diagnosis, or treatment planning.</p>
+          <div className="lesson-grid">{filteredTerms.map((term) => <DentalTermCard term={term} key={term[0]} />)}</div>
+        </section>
+        <section className="panel academy-section" data-tour="treatment-library">
+          <h2>Treatment Library</h2>
+          <div className="lesson-grid">{filteredTreatments.map((treatment) => <TreatmentLesson treatment={treatment} key={treatment[0]} />)}</div>
+        </section>
+        <section className="panel academy-section">
+          <h2>Product Tutorials</h2>
+          <div className="lesson-grid">
+            {Object.keys(learningData.tutorials).map((key) => <LessonCard key={key} title={`${key[0].toUpperCase()}${key.slice(1)} Tutorial`} description={`${learningData.tutorials[key].length} guided steps with workflow context, role usage, and review guidance.`} action="Start Tutorial" />)}
+          </div>
+        </section>
+      </section>
+    </Shell>
+  );
+}
+
 function SmileLens({ setScreen, shellProps }) {
   const [viewMode, setViewMode] = useState('patient');
   return (
     <Shell screen="smilelens" setScreen={setScreen} {...shellProps}>
-      <section className="smilelens-hero panel vision-layout">
+      <section className="smilelens-hero panel vision-layout" data-tour="smilelens-visual">
         <div>
           <Badge tone="lavender">SmileLens</Badge>
           <h1>Explain treatment options without overwhelming the patient.</h1>
           <p>Your dentist is reviewing tooth #30 and may discuss options after evaluating imaging, symptoms, and the existing chart entry.</p>
-          <div className="smilelens-actions"><ScreenButton><Icon name="download" />Download Summary</ScreenButton><ScreenButton><Icon name="mail" />Email Patient</ScreenButton><ScreenButton><Icon name="compare_arrows" />Compare Options</ScreenButton></div>
+          <div className="smilelens-actions" data-tour="smilelens-actions"><ScreenButton><Icon name="download" />Download Summary</ScreenButton><ScreenButton><Icon name="mail" />Email Patient</ScreenButton><ScreenButton><Icon name="compare_arrows" />Compare Options</ScreenButton></div>
         </div>
         <div className="smilelens-stage">
           <ToothVisualization />
@@ -859,8 +1208,8 @@ function SmileLens({ setScreen, shellProps }) {
         </div>
       </section>
       <section className="smilelens-grid">
-        <article className="panel treatment-comparison">
-          <div className="panel-title"><h2>Treatment Comparison</h2><PatientViewToggle mode={viewMode} setMode={setViewMode} /></div>
+        <article className="panel treatment-comparison" data-tour="treatment-comparison">
+          <div className="panel-title"><h2>Treatment Comparison</h2><EducationModeToggle mode={viewMode} setMode={setViewMode} /></div>
           <div className="comparison-cards">
             {[
               ['Monitor', 'Track symptoms and review again if sensitivity changes.', '1 visit', 'Lower immediate cost'],
@@ -869,7 +1218,7 @@ function SmileLens({ setScreen, shellProps }) {
             ].map(([title, text, visits, estimate]) => <section key={title}><h3>{title}</h3><p>{text}</p><Badge tone="aqua">{visits}</Badge><Badge tone="lavender">{estimate}</Badge></section>)}
           </div>
         </article>
-        <article className="panel patient-mode-card premium"><h2>{viewMode === 'patient' ? 'Patient Explanation' : 'Clinician Planning Notes'}</h2><p>{viewMode === 'patient' ? 'Your dentist is reviewing this area because sensitivity has been mentioned more than once. The next step is to look at the tooth, review images, and talk through options in plain language.' : 'Clinician view keeps tooth number, imaging references, prior notes, treatment considerations, and draft documentation controls visible.'}</p><ScreenButton><Icon name="summarize" />Generate Take-Home Summary</ScreenButton></article>
+        <article className="panel patient-mode-card premium"><h2>{viewMode === 'training' ? 'Training View' : viewMode === 'patient' ? 'Patient Explanation' : 'Clinician Planning Notes'}</h2><p>{viewMode === 'training' ? 'Use this section to compare treatment concepts visually. Simplify terminology, make estimates clear, avoid alarm-based language, and keep dentist approval required before sharing.' : viewMode === 'patient' ? 'Your dentist is reviewing this area because sensitivity has been mentioned more than once. The next step is to look at the tooth, review images, and talk through options in plain language.' : 'Clinician view keeps tooth number, imaging references, prior notes, treatment considerations, and draft documentation controls visible.'}</p>{viewMode === 'training' && <div className="badge-row">{['Explaining a Crown', 'Explaining a Filling', 'Discussing Cost Carefully', 'Discussing Recovery', 'Avoiding Alarm-Based Language'].map((lesson) => <Badge tone="lavender" key={lesson}>{lesson}</Badge>)}</div>}<ScreenButton><Icon name="summarize" />Generate Take-Home Summary</ScreenButton></article>
         <article className="panel treatment-timeline"><h2>Treatment Timeline</h2>{['Evaluation and imaging review', 'Discuss treatment options', 'Confirm insurance estimate', 'Schedule treatment if selected', 'Recovery and follow-up overview'].map((item, index) => <p key={item}><span>{index + 1}</span>{item}</p>)}</article>
         <article className="panel estimate-card"><h2>Estimated Visits</h2><strong>1-2 visits</strong><p>Recovery expectations and cost estimates remain editable before sharing.</p><Badge tone="warning">Estimated insurance coverage placeholder</Badge></article>
       </section>
@@ -899,26 +1248,60 @@ function App() {
   const [demoActive, setDemoActive] = useState(queryDemo);
   const [demoStep, setDemoStep] = useState(0);
   const [profileTab, setProfileTab] = useState('Overview');
+  const [role, setRoleState] = useState(() => localStorage.getItem('dentos-role') || 'general');
+  const [onboardingOpen, setOnboardingOpen] = useState(() => localStorage.getItem('dentos-onboarding-complete') !== 'true' && !queryDemo);
+  const [activeTour, setActiveTour] = useState(null);
+  const [tourStep, setTourStep] = useState(0);
+  const [learningTopic, setLearningTopic] = useState(null);
+  const setRole = (nextRole) => {
+    setRoleState(nextRole);
+    localStorage.setItem('dentos-role', nextRole);
+  };
+  const startTour = (tourScreen) => {
+    setActiveTour(tourScreen === 'history' ? 'profile' : tourScreen);
+    setTourStep(0);
+  };
+  const closeTour = () => setActiveTour(null);
+  const closeOnboarding = () => {
+    localStorage.setItem('dentos-onboarding-complete', 'true');
+    setOnboardingOpen(false);
+  };
+  const restartOnboarding = () => {
+    localStorage.removeItem('dentos-onboarding-complete');
+    setOnboardingOpen(true);
+  };
   const startDemo = () => { setDemoActive(true); setDemoStep(0); setProfileTab('Overview'); setScreen('dashboard'); };
   const shellProps = {
     startDemo,
+    startTour,
+    activeTour,
+    tourStep,
+    setTourStep,
+    closeTour,
+    openLearning: setLearningTopic,
+    learningTopic,
+    closeLearning: () => setLearningTopic(null),
+    restartOnboarding,
     demoProps: {
       active: demoActive,
       step: demoStep,
       setStep: setDemoStep,
       exitDemo: () => setDemoActive(false),
       setProfileTab,
+      startTour,
     },
   };
-  if (screen === 'login') return <Login setScreen={setScreen} startDemo={startDemo} />;
-  if (screen === 'patients') return <Patients setScreen={setScreen} shellProps={shellProps} />;
-  if (screen === 'profile') return <Profile setScreen={setScreen} shellProps={shellProps} profileTab={profileTab} setProfileTab={setProfileTab} />;
-  if (screen === 'chart') return <Chart setScreen={setScreen} shellProps={shellProps} />;
-  if (screen === 'smilelens') return <SmileLens setScreen={setScreen} shellProps={shellProps} />;
-  if (screen === 'analytics') return <Analytics setScreen={setScreen} shellProps={shellProps} />;
-  if (screen === 'copilot') return <CopilotWorkspace setScreen={setScreen} shellProps={shellProps} />;
-  if (screen === 'portal') return <PatientPortal setScreen={setScreen} shellProps={shellProps} />;
-  return <Dashboard setScreen={setScreen} shellProps={shellProps} />;
+  const onboarding = <OnboardingModal open={onboardingOpen && screen !== 'login'} role={role} setRole={setRole} onClose={closeOnboarding} startTour={startTour} setScreen={setScreen} />;
+  if (screen === 'login') return <><Login setScreen={setScreen} startDemo={startDemo} />{onboardingOpen && <OnboardingModal open={onboardingOpen} role={role} setRole={setRole} onClose={closeOnboarding} startTour={startTour} setScreen={setScreen} />}</>;
+  if (screen === 'patients') return <>{onboarding}<Patients setScreen={setScreen} shellProps={shellProps} /></>;
+  if (screen === 'profile') return <>{onboarding}<Profile setScreen={setScreen} shellProps={shellProps} profileTab={profileTab} setProfileTab={setProfileTab} /></>;
+  if (screen === 'chart') return <>{onboarding}<Chart setScreen={setScreen} shellProps={shellProps} /></>;
+  if (screen === 'smilelens') return <>{onboarding}<SmileLens setScreen={setScreen} shellProps={shellProps} /></>;
+  if (screen === 'analytics') return <>{onboarding}<Analytics setScreen={setScreen} shellProps={shellProps} /></>;
+  if (screen === 'copilot') return <>{onboarding}<CopilotWorkspace setScreen={setScreen} shellProps={shellProps} /></>;
+  if (screen === 'academy') return <>{onboarding}<AcademyDashboard setScreen={setScreen} shellProps={shellProps} role={role} setRole={setRole} /></>;
+  if (screen === 'portal') return <>{onboarding}<PatientPortal setScreen={setScreen} shellProps={shellProps} /></>;
+  return <>{onboarding}<Dashboard setScreen={setScreen} shellProps={shellProps} /></>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);
