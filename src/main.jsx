@@ -3,18 +3,17 @@ import { createRoot } from 'react-dom/client';
 import './styles.css';
 
 const demoJourney = [
-  ['dashboard', 'Dashboard', "Start with what needs attention first."],
-  ['dashboard', "Today's Schedule", 'Sarah Johnson appears as the 2:00 PM crown evaluation.'],
-  ['profile', 'Patient History', 'Open Sarah Johnson and let the patient story lead.'],
-  ['profile', 'DentOS Copilot', 'Copilot summarizes available history with review controls.'],
-  ['history', 'Clinical Replay', 'Watch the timeline unfold around tooth #30.'],
-  ['chart', 'Tooth #30', 'Select the tooth and connect chart, imaging, and history.'],
-  ['smilelens', 'SmileLens', 'Translate the clinical story into a calm patient explanation.'],
-  ['smilelens', 'Treatment Comparison', 'Show options, estimate, visits, and recovery.'],
-  ['dashboard', 'ClaimAssist', 'Draft documentation remains review-controlled.'],
-  ['patients', 'RecallFlow', 'Schedule follow-up and keep recall work visible.'],
-  ['analytics', 'InsightHub Impact', 'Close with measurable operational impact.'],
-  ['portal', 'Patient Portal', 'Send an editable take-home summary.'],
+  ['dashboard', 'What Needs Attention Today?', "Start with the DentOS Practice Coach Experience."],
+  ['dashboard', 'Role-Specific Morning Brief', 'See the day through the selected role.'],
+  ['profile', 'Proactive Sarah Johnson Recommendation', 'Open the connected patient recommendation.'],
+  ['profile', 'Why Am I Seeing This?', 'Explain source categories and record links.'],
+  ['profile', 'Connected Record View', 'Show how patient records relate without implying causation.'],
+  ['chart', 'Tooth #30 Review', 'Select the tooth and connect chart, imaging, and history.'],
+  ['smilelens', 'SmileLens Patient View', 'Translate the review into reassuring patient language.'],
+  ['dashboard', 'ClaimAssist Action', 'Draft documentation remains review-controlled.'],
+  ['patients', 'Recall Opportunity', 'Schedule follow-up and keep recall work visible.'],
+  ['analytics', 'InsightHub Practice Impact', 'Close with operational impact and next action.'],
+  ['portal', 'Patient Portal', 'Patient-friendly summary remains editable before sharing.'],
 ];
 
 const data = {
@@ -204,6 +203,174 @@ const data = {
     ['event_busy', 'Cancellation Pattern', 'Tuesday afternoons show the highest cancellation rate', 'Pattern may reflect confirmation timing, not a guaranteed cause', 'Review confirmation workflow', 'Schedule'],
     ['payments', 'Insurance Delay', '4 claims older than 21 days', 'Additional documentation may speed review', 'Open ClaimAssist', 'ClaimAssist'],
   ],
+};
+
+const practiceCoachData = {
+  rules: [
+    'Sarah rule: if repeated sensitivity mentions, related tooth, today appointment, and imaging exist, surface connected-record review.',
+    'Insurance rule: if authorization is pending, an attachment is missing, and appointment is near, surface documentation readiness.',
+    'Schedule rule: if open chair time, matching recall duration, consent, and time preference exist, surface recall match.',
+  ],
+  assignments: ['Dr. Smith', 'Alex Morgan, Hygienist', 'Jordan Lee, Assistant', 'Front Desk Team', 'Insurance Team', 'Office Manager'],
+  recommendations: {
+    dentist: {
+      title: "Review Before Today's Evaluation",
+      priority: 'Clinical Review',
+      category: 'Clinical Review',
+      summary: 'Sarah Johnson has reported sensitivity near tooth #30 during three recorded visits. Treatment remains under consideration.',
+      why: 'Reviewing connected records before the appointment may reduce time spent searching across the chart and support a more informed conversation.',
+      impact: 'Clinical Review: related notes, imaging, and chart history may be useful during the 2:00 PM evaluation.',
+      action: 'Review Patient Record',
+      secondary: ['Open Tooth #30', 'Review Imaging', 'View Sources'],
+      reviewer: 'Dr. Smith',
+      safety: 'Clinical review required',
+      status: 'New',
+      timestamp: 'Updated 2 minutes ago',
+      sources: ['Previous clinical notes', 'Existing chart entry', 'May imaging', 'Crown evaluation scheduled today', 'Insurance authorization pending'],
+      categories: ['Clinical Notes', 'Patient Timeline', 'Dental Chart', 'Imaging', 'Appointment', 'Insurance'],
+      lesson: 'Learn Patient Review',
+    },
+    hygienist: {
+      title: 'Periodontal Update Opportunity',
+      priority: 'Medium',
+      category: 'Clinical Review',
+      summary: 'Five hygiene patients scheduled today do not have a recent periodontal chart entry in the prototype data.',
+      why: 'An updated record may support continuity and help the team identify what requires dentist review.',
+      impact: 'Documentation Quality: preventive care notes and handoff context may be easier to review later.',
+      action: "Review Today's Hygiene Patients",
+      secondary: ['View Schedule', 'Start Tutorial', 'Dismiss'],
+      reviewer: 'Alex Morgan, Hygienist',
+      safety: 'Workflow guidance',
+      status: 'New',
+      timestamp: 'Updated 6 minutes ago',
+      sources: ['Hygiene schedule', 'Periodontal chart recency', 'Recall status', 'Clinical handoff queue'],
+      categories: ['Schedule', 'Patient Timeline', 'Clinical Notes'],
+      lesson: 'Learn Hygiene Workflow',
+    },
+    assistant: {
+      title: 'Appointment Preparation',
+      priority: 'High',
+      category: 'Operations',
+      summary: "Sarah Johnson's 2:00 PM crown evaluation has related imaging and a recorded penicillin allergy.",
+      why: 'Keeping the correct chart, imaging, and recorded alerts easy to access may support a smoother handoff.',
+      impact: 'Appointment Readiness: room flow and documentation support could be affected if records are hard to find.',
+      action: 'Open Appointment Preparation',
+      secondary: ['Review Imaging', 'Assign', 'Dismiss'],
+      reviewer: 'Jordan Lee, Assistant',
+      safety: 'Administrative review required',
+      status: 'New',
+      timestamp: 'Updated 4 minutes ago',
+      sources: ['Appointment type', 'Imaging records', 'Recorded medical alerts', 'Operatory assignment'],
+      categories: ['Appointment', 'Imaging', 'Medical Alert'],
+      lesson: 'Learn Medical Alert Workflow',
+    },
+    'front-desk': {
+      title: 'Patient Forms Incomplete',
+      priority: 'Medium',
+      category: 'Patient Communication',
+      summary: 'The first appointment tomorrow has not completed the required online forms in the seeded demo data.',
+      why: 'Incomplete forms may delay check-in and reduce available appointment time.',
+      impact: 'Patient Experience: check-in may take longer if the forms are completed at arrival.',
+      action: 'Send Form Reminder',
+      secondary: ['Call Patient', 'Open Appointment', 'Dismiss'],
+      reviewer: 'Front Desk Team',
+      safety: 'Communication preferences should be reviewed',
+      status: 'New',
+      timestamp: 'Updated 12 minutes ago',
+      sources: ['Tomorrow schedule', 'Forms queue', 'Communication preferences', 'Check-in readiness'],
+      categories: ['Schedule', 'Patient Communication', 'Forms'],
+      lesson: 'Learn Patient Communication',
+    },
+    manager: {
+      title: 'Open Chair Opportunity',
+      priority: 'Medium',
+      category: 'Operations',
+      summary: 'A 45-minute opening remains available at 3:30 PM. Three recall patients have previously requested afternoon appointments.',
+      why: 'Filling the opening may improve schedule utilization while helping an overdue patient return to care.',
+      impact: 'Schedule Utilization: the opening could be matched to recall patients with consent and compatible duration.',
+      action: 'Review Matching Recall Patients',
+      secondary: ['Open RecallFlow', 'Assign', 'Snooze'],
+      reviewer: 'Office Manager',
+      safety: 'Operational recommendation',
+      status: 'New',
+      timestamp: 'Updated 14 minutes ago',
+      sources: ['Open schedule block', 'Recall preference', 'Appointment-duration match', 'Communication consent status'],
+      categories: ['Schedule', 'Recall', 'Operations', 'Communication'],
+      lesson: 'Learn RecallFlow',
+    },
+    insurance: {
+      title: 'Authorization Documentation Incomplete',
+      priority: 'High',
+      category: 'Insurance',
+      summary: "Sarah Johnson's crown evaluation has one supporting attachment still missing.",
+      why: 'Insurance review and patient cost discussions may be delayed if documentation remains incomplete.',
+      impact: 'Insurance Processing: patient cost expectations may remain uncertain until reviewed by the practice team.',
+      action: 'Review ClaimAssist',
+      secondary: ['View Missing Item', 'Open Patient Record', 'Assign Follow-Up'],
+      reviewer: 'Insurance Team',
+      safety: 'Insurance estimates are not guarantees of payment.',
+      status: 'New',
+      timestamp: 'Updated 7 minutes ago',
+      sources: ['Pending authorization', 'Missing attachment checklist', 'Treatment estimate placeholder', 'Appointment timing'],
+      categories: ['Insurance', 'Appointment', 'Documentation'],
+      lesson: 'Learn ClaimAssist',
+    },
+    'new-team': {
+      title: 'Suggested Next Step',
+      priority: 'Informational',
+      category: 'Learning',
+      summary: 'You are viewing the patient workspace. Start with identity, alerts, appointment context, and recent timeline activity.',
+      why: 'This sequence helps new team members orient themselves before opening deeper clinical details.',
+      impact: 'Staff Workflow: following a consistent review order may reduce confusion during handoffs.',
+      action: 'Show Me How',
+      secondary: ['Start Tutorial', 'Open Academy', 'Dismiss'],
+      reviewer: 'New Team Member',
+      safety: 'Product tutorial',
+      status: 'New',
+      timestamp: 'Updated now',
+      sources: ['Current page', 'Selected role', 'DentOS Academy path'],
+      categories: ['Product Tutorial', 'Workflow Guidance'],
+      lesson: 'Learn Patient Review',
+    },
+    general: {
+      title: 'Review Today’s Connected Priorities',
+      priority: 'Medium',
+      category: 'Operations',
+      summary: 'DentOS noticed a patient review, insurance documentation item, and recall opportunity connected to today’s schedule.',
+      why: 'Seeing these together helps the team choose a safe starting point without searching every module.',
+      impact: 'Staff Workflow: the day may run more smoothly when review, documentation, and outreach are sequenced.',
+      action: 'View Full Brief',
+      secondary: ['Review Schedule', 'Open Coach Center', 'Dismiss'],
+      reviewer: 'Dental Team',
+      safety: 'Human review required',
+      status: 'New',
+      timestamp: 'Updated 2 minutes ago',
+      sources: ['Today schedule', 'Patient timeline', 'Claim queue', 'RecallFlow'],
+      categories: ['Schedule', 'Clinical Review', 'Insurance', 'Recall'],
+      lesson: 'Learn Dashboard Basics',
+    },
+  },
+  connectedRecords: {
+    nodes: [
+      ['sarah', 'Sarah Johnson', 'Recorded', 'Patient'],
+      ['tooth30', 'Tooth #30', 'Under Review', 'Dental Chart'],
+      ['sensitivity', 'Reported Sensitivity', 'Patient Reported', 'Patient Timeline'],
+      ['imaging', 'May Imaging', 'Recorded', 'Imaging'],
+      ['evaluation', 'Crown Evaluation', 'Scheduled', 'Appointment'],
+      ['notes', 'Clinical Notes', 'Recorded', 'Clinical Notes'],
+      ['insurance', 'Insurance Authorization', 'Pending', 'Insurance'],
+      ['summary', 'Take-Home Summary', 'Draft', 'Patient Portal'],
+    ],
+    edges: [
+      ['Sarah Johnson', 'related to', 'Reported Sensitivity'],
+      ['Reported Sensitivity', 'associated with', 'Tooth #30'],
+      ['Tooth #30', 'related to', 'May Imaging'],
+      ['Tooth #30', 'scheduled for', 'Crown Evaluation'],
+      ['Clinical Notes', 'mention', 'Reported Sensitivity'],
+      ['Crown Evaluation', 'associated with', 'Insurance Authorization'],
+      ['Crown Evaluation', 'based on available records', 'Take-Home Summary'],
+    ],
+  },
 };
 
 const learningData = {
@@ -790,7 +957,12 @@ function LiveMetricCard({ metric }) {
   );
 }
 
-function DailyBrief({ setScreen }) {
+function getCoachRecommendation(role = 'general') {
+  return practiceCoachData.recommendations[role] || practiceCoachData.recommendations.general;
+}
+
+function DailyBrief({ setScreen, role = 'general' }) {
+  const recommendation = getCoachRecommendation(role);
   const actions = [
     ['Review Today', 'dashboard'],
     ['Fill Open Time', 'dashboard'],
@@ -803,21 +975,121 @@ function DailyBrief({ setScreen }) {
       <div className="panel-title">
         <div>
           <small>Powered by Nova Intelligence</small>
-          <h2>DentOS Copilot Daily Brief</h2>
+          <h2>Good Morning, Dr. Smith</h2>
         </div>
         <ReviewRequiredBadge />
       </div>
-      <p>Good morning, Dr. Smith.</p>
-      <strong>Today's priorities:</strong>
+      <p>DentOS reviewed today’s schedule and available records.</p>
+      <strong>Before the first appointment</strong>
       <ul>
-        <li>Sarah Johnson has a crown evaluation at 2:00 PM</li>
-        <li>Two patients are overdue for hygiene recall</li>
-        <li>One insurance authorization needs additional documentation</li>
+        <li>{recommendation.summary}</li>
         <li>One patient has an important medical alert</li>
-        <li>A 45-minute opening may be filled from the waitlist</li>
+        <li>One authorization is missing an attachment</li>
+        <li>Two recall patients may match an open afternoon appointment</li>
       </ul>
+      <strong>Suggested starting point: {recommendation.action}</strong>
       <div className="action-row">{actions.map(([label, target]) => <ScreenButton key={label} onClick={() => setScreen(target)}>{label}</ScreenButton>)}</div>
+      <em>Updated 2 minutes ago</em>
       <AIProvenancePanel sources={['Today\'s schedule', 'RecallFlow activity', 'Pending authorization queue', 'Medical alert flags']} />
+    </article>
+  );
+}
+
+function ExplainableRecommendationCard({ recommendation, setScreen, compact = false }) {
+  const [status, setStatus] = useState(recommendation.status);
+  const [snooze, setSnooze] = useState('');
+  const [assignee, setAssignee] = useState(recommendation.reviewer);
+  const [dismissReason, setDismissReason] = useState('');
+  const target = recommendation.action.includes('Claim') ? 'dashboard'
+    : recommendation.action.includes('Recall') ? 'patients'
+      : recommendation.action.includes('Tooth') ? 'chart'
+        : recommendation.action.includes('Patient') || recommendation.action.includes('Record') ? 'profile'
+          : recommendation.action.includes('Tutorial') || recommendation.action.includes('How') ? 'academy'
+            : 'dashboard';
+  return (
+    <article className={`panel coach-card ${compact ? 'compact' : ''}`} data-tour="practice-coach">
+      <div className="coach-head">
+        <span className="round-icon"><Icon name="support_agent" /></span>
+        <div>
+          <small>DentOS Practice Coach</small>
+          <h2>{recommendation.title}</h2>
+        </div>
+        <div className="status-stack"><Badge tone={recommendation.priority === 'High' ? 'warning' : recommendation.priority === 'Clinical Review' ? 'lavender' : 'aqua'}>Priority: {recommendation.priority}</Badge><Badge>Status: {status}</Badge></div>
+      </div>
+      <p>{recommendation.summary}</p>
+      <section className="coach-explain">
+        <h3>Why this matters</h3>
+        <p>{recommendation.why}</p>
+        <h3>Possible impact</h3>
+        <p>{recommendation.impact}</p>
+      </section>
+      <div className="coach-meta">
+        <span><strong>Reviewer:</strong> {assignee}</span>
+        <span><strong>{recommendation.safety}</strong></span>
+        <span>{recommendation.timestamp}</span>
+      </div>
+      <details className="source-panel coach-source">
+        <summary>Why am I seeing this?</summary>
+        <p>DentOS surfaced this because these available records are connected:</p>
+        <ul>{recommendation.sources.map((source) => <li key={source}>{source}</li>)}</ul>
+        <strong>Source categories</strong>
+        <div className="badge-row">{recommendation.categories.map((category) => <Badge tone="lavender" key={category}>{category}</Badge>)}</div>
+        <div className="action-row"><ScreenButton>Open Source</ScreenButton><ScreenButton>View All Sources</ScreenButton></div>
+      </details>
+      <div className="coach-actions">
+        <ScreenButton onClick={() => { setStatus('In Progress'); setScreen(target); }}>{recommendation.action}</ScreenButton>
+        {recommendation.secondary.slice(0, 3).map((action) => <ScreenButton key={action} onClick={() => {
+          if (action === 'Dismiss') setStatus('Dismissed');
+          if (action === 'Snooze') setStatus('Snoozed');
+          if (action === 'Assign') setStatus('Assigned');
+          if (action.includes('Tooth')) setScreen('chart');
+          if (action.includes('Imaging')) setScreen('chart');
+          if (action.includes('Patient')) setScreen('profile');
+          if (action.includes('Recall')) setScreen('patients');
+          if (action.includes('Tutorial') || action.includes('Learn')) setScreen('academy');
+        }}>{action}</ScreenButton>)}
+        <ScreenButton onClick={() => setStatus('Reviewed')}>Mark Reviewed</ScreenButton>
+      </div>
+      <div className="coach-controls">
+        <label>Snooze<select value={snooze} onChange={(event) => { setSnooze(event.target.value); if (event.target.value) setStatus('Snoozed'); }}><option value="">Choose time</option>{['Later Today', 'Tomorrow', 'Next Business Day', 'Custom Date'].map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label>Assign<select value={assignee} onChange={(event) => { setAssignee(event.target.value); setStatus('Assigned'); }}>{practiceCoachData.assignments.map((item) => <option key={item}>{item}</option>)}</select></label>
+        <label>Dismiss reason<select value={dismissReason} onChange={(event) => { setDismissReason(event.target.value); if (event.target.value) setStatus('Dismissed'); }}><option value="">Optional reason</option>{['Already handled', 'Not relevant', 'Duplicate', 'Incorrect data', 'Will review manually'].map((item) => <option key={item}>{item}</option>)}</select></label>
+      </div>
+      <ScreenButton className="learn-workflow" onClick={() => setScreen('academy')}><Icon name="school" />{recommendation.lesson}</ScreenButton>
+    </article>
+  );
+}
+
+function PracticeCoachPanel({ role = 'general', setScreen, compact = false }) {
+  return <ExplainableRecommendationCard recommendation={getCoachRecommendation(role)} setScreen={setScreen} compact={compact} />;
+}
+
+function PracticeCoachActivityCenter({ role = 'general', setScreen }) {
+  const [filter, setFilter] = useState('All');
+  const items = Object.entries(practiceCoachData.recommendations).map(([itemRole, rec]) => ({ ...rec, role: getRoleMeta(itemRole).title }));
+  const filtered = filter === 'All' ? items : items.filter((item) => item.category === filter || item.status === filter);
+  return (
+    <article className="panel coach-activity">
+      <div className="panel-title"><div><small>DentOS Practice Coach</small><h2>Activity Center</h2></div><Badge tone="aqua">{getRoleMeta(role).title}</Badge></div>
+      <div className="chips">{['All', 'Clinical Review', 'Scheduling', 'Insurance', 'Recall', 'Patient Communication', 'Operations', 'Completed'].map((item) => <ScreenButton className={filter === item ? 'selected' : ''} key={item} onClick={() => setFilter(item)}>{item}</ScreenButton>)}</div>
+      <div className="coach-list">{filtered.map((item) => <section key={`${item.role}-${item.title}`}><div><strong>{item.title}</strong><span>{item.role} - {item.priority} - {item.timestamp}</span></div><Badge>{item.status}</Badge><ScreenButton onClick={() => setScreen(item.action.includes('Claim') ? 'dashboard' : item.action.includes('Recall') ? 'patients' : 'profile')}>{item.action}</ScreenButton></section>)}</div>
+    </article>
+  );
+}
+
+function ConnectedRecordView({ compact = false, setScreen }) {
+  const [focus, setFocus] = useState('Tooth #30');
+  const [filter, setFilter] = useState('All');
+  const nodes = practiceCoachData.connectedRecords.nodes.filter(([, , status, category]) => filter === 'All' || status === filter || category === filter);
+  return (
+    <article className={`panel connected-record-view ${compact ? 'compact' : ''}`}>
+      <div className="panel-title"><div><small>Connected Record View</small><h2>How These Records Relate</h2><p>Relationships show related records only. They do not imply causation or confirmation.</p></div><ScreenButton onClick={() => setScreen('profile')}>Return to Patient</ScreenButton></div>
+      <div className="chips">{['All', 'Recorded', 'Patient Reported', 'Scheduled', 'Draft', 'Pending', 'Under Review'].map((item) => <ScreenButton className={filter === item ? 'selected' : ''} key={item} onClick={() => setFilter(item)}>{item}</ScreenButton>)}</div>
+      <div className="record-graph" role="img" aria-label="Connected Record View showing Sarah Johnson, Tooth #30, reported sensitivity, imaging, evaluation, notes, insurance authorization, and take-home summary relationships.">
+        {nodes.map(([id, label, status, category], index) => <ScreenButton className={focus === label ? 'active' : ''} key={id} onClick={() => setFocus(label)} style={{ '--x': `${18 + (index % 4) * 24}%`, '--y': `${18 + Math.floor(index / 4) * 34}%` }}><strong>{label}</strong><span>{status}</span><small>{category}</small></ScreenButton>)}
+      </div>
+      <ul className="record-list">{practiceCoachData.connectedRecords.edges.map(([from, relation, to]) => <li key={`${from}-${to}`}><strong>{from}</strong> {relation} <strong>{to}</strong></li>)}</ul>
+      <div className="action-row"><ScreenButton onClick={() => setFocus('Tooth #30')}>Focus on selected tooth</ScreenButton><ScreenButton onClick={() => setFocus('Crown Evaluation')}>Focus on today’s visit</ScreenButton><ScreenButton>View related record</ScreenButton></div>
     </article>
   );
 }
@@ -1011,6 +1283,7 @@ function FloatingCopilot({ setScreen }) {
     ['Insurance Draft', 'dashboard'],
     ['Find Recall Patients', 'patients'],
     ['Review Sources', 'copilot'],
+    ['Open Practice Coach', 'dashboard'],
   ];
   return (
     <section className={`floating-copilot ${open ? 'open' : ''}`}>
@@ -1075,6 +1348,7 @@ function Login({ setScreen, startDemo }) {
 
 function Dashboard(props) {
   const { setScreen, shellProps } = props;
+  const role = shellProps.role || 'general';
   return (
     <Shell screen="dashboard" setScreen={setScreen} {...shellProps}>
       <header className="page-head dashboard-hero">
@@ -1086,8 +1360,12 @@ function Dashboard(props) {
         <div className="hero-pulse"><Icon name="monitoring" /><strong>Updated 2 min ago</strong></div>
       </header>
       <section className="attention-grid">
-        <DailyBrief setScreen={setScreen} />
+        <DailyBrief setScreen={setScreen} role={role} />
         <article className="panel health-panel"><h2>Practice Health</h2><div className="gauge"><span>92</span><small>Excellent</small></div><p>Strong confirmation rate and clean schedule flow.</p></article>
+      </section>
+      <section className="practice-coach-grid">
+        <PracticeCoachPanel role={role} setScreen={setScreen} />
+        <PracticeCoachActivityCenter role={role} setScreen={setScreen} />
       </section>
       <section className="priority-strip">
         {[
@@ -1148,6 +1426,7 @@ function Patients({ setScreen, shellProps }) {
 }
 
 function Profile({ setScreen, shellProps, profileTab, setProfileTab }) {
+  const role = shellProps.role || 'general';
   const [viewMode, setViewMode] = useState('clinician');
   const [timelineFilter, setTimelineFilter] = useState('All activity');
   return (
@@ -1182,12 +1461,14 @@ function Profile({ setScreen, shellProps, profileTab, setProfileTab }) {
           <section className="patient-workspace">
           <div className="patient-main">
             <PatientTimeline filter={timelineFilter} setFilter={setTimelineFilter} />
+            <ConnectedRecordView compact setScreen={setScreen} />
             <DentalChartPreview setScreen={setScreen} />
             <article className="panel treatment-summary" data-tour="patient-view"><div className="panel-title"><h2>Treatment</h2><ScreenButton onClick={() => setScreen('smilelens')}>Open SmileLens</ScreenButton></div><p>{data.patient.plan}. Treatment is under consideration and remains clinician-reviewed.</p><div className="status-stack"><Badge tone="lavender">Crown evaluation</Badge><Badge tone="warning">Not finalized</Badge><Badge tone="aqua">Patient-friendly summary available</Badge></div></article>
             <article className="panel imaging-preview"><div className="panel-title"><h2>Imaging Preview</h2><ScreenButton onClick={() => setScreen('chart')}>Review</ScreenButton></div><div className="image-row">{data.imaging.map((image) => <figure key={image.title}><img alt={image.title} src={image.src} /><figcaption>{image.title}<span>{image.date}</span></figcaption></figure>)}</div></article>
           </div>
           <aside className="patient-aside">
             <div data-tour="medical-alerts"><InfoPanel title="Medical Alerts" icon="warning" alert items={data.patient.alerts} /></div>
+            <PracticeCoachPanel role={role} setScreen={setScreen} compact />
             <CopilotInsightCard compact onOpenChart={() => setScreen('chart')} onOpenTimeline={() => setProfileTab('History')} />
             <InfoPanel title="Insurance" icon="payments" items={['Delta Dental PPO', 'Estimated coverage placeholder', 'Authorization review may be needed']} />
             <InfoPanel title="Upcoming Tasks" icon="task_alt" items={['Review imaging with Dr. Smith', 'Prepare patient-friendly explanation', 'Confirm insurance estimate']} />
@@ -1208,7 +1489,7 @@ function PatientExplanation({ mode }) {
       {mode === 'clinician' ? (
         <ul><li>Tooth #30 has an existing chart entry and patient-reported sensitivity.</li><li>Previous procedures and imaging references are available for review.</li><li>Treatment options are being considered and documentation remains draft until approved.</li></ul>
       ) : (
-        <ul><li>Your dentist is reviewing this area and may discuss treatment options with you.</li><li>You may see a visual comparison of possible treatment paths and typical appointment steps.</li><li>Cost and insurance estimates are placeholders until reviewed by the practice team.</li></ul>
+        <ul><li>Today, your dental team is reviewing tooth #30 because sensitivity has been mentioned during previous visits.</li><li>Your dentist may discuss different options depending on the examination and imaging, such as a filling, a crown, or continued monitoring.</li><li>Your dentist will explain which option, if any, may be appropriate. Cost and insurance estimates are placeholders until reviewed by the practice team.</li></ul>
       )}
       <ScreenButton><Icon name="summarize" />Generate Take-Home Summary</ScreenButton>
     </article>
@@ -1330,6 +1611,7 @@ function ToothVisualization() {
 }
 
 function Chart({ setScreen, shellProps }) {
+  const role = shellProps.role || 'general';
   const upper = [1, '2-13', 14, 15];
   const lower = [32, 31, 30, 29, '28-17'];
   return (
@@ -1340,7 +1622,7 @@ function Chart({ setScreen, shellProps }) {
           <ToothVisualization />
           <article className="panel odontogram"><small>Upper Maxillary Arch</small><div className="arch upper">{upper.map((tooth) => <Tooth key={tooth} tooth={tooth} />)}</div><div className="arch lower">{lower.map((tooth) => <Tooth key={tooth} tooth={tooth} selected={tooth === 30} />)}</div><small>Lower Mandibular Arch</small><div className="legend">{['Healthy', 'Filling', 'Crown', 'Area under review', 'Implant', 'Missing'].map((label) => <span key={label}><i />{label}</span>)}</div></article>
         </div>
-        <aside className="chart-side"><SelectedToothPanel setScreen={setScreen} /><CopilotInsightCard compact onOpenChart={() => setScreen('chart')} onOpenTimeline={() => setScreen('profile')} /></aside>
+        <aside className="chart-side"><SelectedToothPanel setScreen={setScreen} /><PracticeCoachPanel role={role} setScreen={setScreen} compact /><CopilotInsightCard compact onOpenChart={() => setScreen('chart')} onOpenTimeline={() => setScreen('profile')} /></aside>
       </section>
     </Shell>
   );
@@ -1355,6 +1637,7 @@ function InsightHub({ compact = false, setScreen }) {
   return (
     <article className={`panel insight-hub ${compact ? 'compact' : ''}`} data-tour="insighthub">
       <div className="panel-title"><div><h2>InsightHub Analytics</h2><p>Executive-ready stories that answer: so what?</p></div></div>
+      {!compact && <section className="coach-impact"><Badge tone="aqua">Practice Coach Impact</Badge><h3>Treatment Acceptance</h3><strong>87%</strong><p>Evidence: patients viewed SmileLens before consultations. Suggested action: continue using patient-friendly summaries where appropriate.</p></section>}
       <div className="insight-grid">{data.analytics.map(([icon, title, metric, explanation, action, module]) => <ActionableInsightCard action={action} explanation={explanation} icon={icon} key={title} metric={metric} module={module} setScreen={setScreen} title={title} />)}</div>
     </article>
   );
@@ -1366,10 +1649,11 @@ function ActionableInsightCard({ icon, title, metric, explanation, action, modul
 }
 
 function CopilotWorkspace({ setScreen, shellProps }) {
+  const role = shellProps.role || 'general';
   return (
     <Shell screen="copilot" setScreen={setScreen} {...shellProps}>
       <header className="page-head"><h1>DentOS Copilot</h1><p>Powered by Nova Intelligence. Draft workflow support with sources, review states, and clinician control.</p></header>
-      <section className="copilot-workspace"><CopilotInsightCard onOpenChart={() => setScreen('chart')} onOpenTimeline={() => setScreen('profile')} /><DailyBrief setScreen={setScreen} /><PatientTimeline compact filter="All activity" setFilter={() => {}} /></section>
+      <section className="copilot-workspace"><CopilotInsightCard onOpenChart={() => setScreen('chart')} onOpenTimeline={() => setScreen('profile')} /><PracticeCoachPanel role={role} setScreen={setScreen} /><DailyBrief setScreen={setScreen} role={role} /><PatientTimeline compact filter="All activity" setFilter={() => {}} /></section>
     </Shell>
   );
 }
@@ -1426,6 +1710,7 @@ function AcademyDashboard({ setScreen, shellProps, role, setRole }) {
 }
 
 function SmileLens({ setScreen, shellProps }) {
+  const role = shellProps.role || 'general';
   const [viewMode, setViewMode] = useState('patient');
   return (
     <Shell screen="smilelens" setScreen={setScreen} {...shellProps}>
@@ -1433,8 +1718,8 @@ function SmileLens({ setScreen, shellProps }) {
         <div>
           <Badge tone="lavender">SmileLens</Badge>
           <h1>Explain treatment options without overwhelming the patient.</h1>
-          <p>Your dentist is reviewing tooth #30 and may discuss options after evaluating imaging, symptoms, and the existing chart entry.</p>
-          <div className="smilelens-actions" data-tour="smilelens-actions"><ScreenButton><Icon name="download" />Download Summary</ScreenButton><ScreenButton><Icon name="mail" />Email Patient</ScreenButton><ScreenButton><Icon name="compare_arrows" />Compare Options</ScreenButton></div>
+          <p>{viewMode === 'patient' ? 'Today, your dental team is reviewing tooth #30 because sensitivity has been mentioned during previous visits. Your dentist may discuss different options depending on the examination and imaging.' : 'Your dentist is reviewing tooth #30 and may discuss options after evaluating imaging, symptoms, and the existing chart entry.'}</p>
+          <div className="smilelens-actions" data-tour="smilelens-actions"><ScreenButton><Icon name="visibility" />Show Visual Comparison</ScreenButton><ScreenButton><Icon name="quiz" />Common Questions</ScreenButton><ScreenButton><Icon name="summarize" />Generate Take-Home Summary</ScreenButton><ScreenButton onClick={() => setViewMode('clinician')}><Icon name="arrow_back" />Return to Clinician View</ScreenButton></div>
         </div>
         <div className="smilelens-stage">
           <ToothVisualization />
@@ -1454,7 +1739,8 @@ function SmileLens({ setScreen, shellProps }) {
             ].map(([title, text, visits, estimate]) => <section key={title}><h3>{title}</h3><p>{text}</p><Badge tone="aqua">{visits}</Badge><Badge tone="lavender">{estimate}</Badge></section>)}
           </div>
         </article>
-        <article className="panel patient-mode-card premium"><h2>{viewMode === 'training' ? 'Training View' : viewMode === 'patient' ? 'Patient Explanation' : 'Clinician Planning Notes'}</h2><p>{viewMode === 'training' ? 'Use this section to compare treatment concepts visually. Simplify terminology, make estimates clear, avoid alarm-based language, and keep dentist approval required before sharing.' : viewMode === 'patient' ? 'Your dentist is reviewing this area because sensitivity has been mentioned more than once. The next step is to look at the tooth, review images, and talk through options in plain language.' : 'Clinician view keeps tooth number, imaging references, prior notes, treatment considerations, and draft documentation controls visible.'}</p>{viewMode === 'training' && <div className="badge-row">{['Explaining a Crown', 'Explaining a Filling', 'Discussing Cost Carefully', 'Discussing Recovery', 'Avoiding Alarm-Based Language'].map((lesson) => <Badge tone="lavender" key={lesson}>{lesson}</Badge>)}</div>}<ScreenButton><Icon name="summarize" />Generate Take-Home Summary</ScreenButton></article>
+        <article className="panel patient-mode-card premium"><h2>{viewMode === 'training' ? 'Training View' : viewMode === 'patient' ? 'Tooth #30' : 'Clinician Planning Notes'}</h2><p>{viewMode === 'training' ? 'Use this section to compare treatment concepts visually. Simplify terminology, make estimates clear, avoid alarm-based language, and keep dentist approval required before sharing.' : viewMode === 'patient' ? 'What happens next: your dentist will review the tooth, explain the findings, and discuss which option, if any, may be appropriate. Possible concepts may include a filling, a crown, or continued monitoring.' : 'Clinician view keeps tooth number, imaging references, prior notes, treatment considerations, and draft documentation controls visible.'}</p>{viewMode === 'training' && <div className="badge-row">{['Explaining a Crown', 'Explaining a Filling', 'Discussing Cost Carefully', 'Discussing Recovery', 'Avoiding Alarm-Based Language'].map((lesson) => <Badge tone="lavender" key={lesson}>{lesson}</Badge>)}</div>}<ScreenButton><Icon name="summarize" />Generate Take-Home Summary</ScreenButton></article>
+        <PracticeCoachPanel role={role} setScreen={setScreen} compact />
         <article className="panel treatment-timeline"><h2>Treatment Timeline</h2>{['Evaluation and imaging review', 'Discuss treatment options', 'Confirm insurance estimate', 'Schedule treatment if selected', 'Recovery and follow-up overview'].map((item, index) => <p key={item}><span>{index + 1}</span>{item}</p>)}</article>
         <article className="panel estimate-card"><h2>Estimated Visits</h2><strong>1-2 visits</strong><p>Recovery expectations and cost estimates remain editable before sharing.</p><Badge tone="warning">Estimated insurance coverage placeholder</Badge></article>
       </section>

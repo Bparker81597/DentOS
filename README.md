@@ -28,6 +28,7 @@ The app is built with Vite and React, uses a Pages-safe `/DentOS/` base path, an
 - DentOS Academy with role-based tutorials, dental fundamentals, treatment education, and completion badges
 - First-time onboarding, role selection, contextual learning, and page-level guided tours
 - Refined role-personalized onboarding with dynamic guided-tour tooltip placement, completion states, and optional Dental Context
+- DentOS Practice Coach with role-specific proactive recommendations, source explanations, workflow controls, and Connected Record View
 
 ## Local Development
 
@@ -51,6 +52,8 @@ http://127.0.0.1:5173/DentOS/?demo=true
 ## Learning System
 
 Tutorial, role, lesson, dental term, treatment, help, and badge content is centralized in `learningData` inside `src/main.jsx`.
+
+Practice Coach recommendation, rule, assignment, and connected-record mock data is centralized in `practiceCoachData` inside `src/main.jsx`. The prototype uses deterministic, transparent rules for demo recommendations rather than simulating autonomous clinical reasoning.
 
 Tutorial state uses browser `localStorage`:
 

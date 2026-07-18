@@ -775,6 +775,258 @@ td mark {
   padding-left: 20px;
 }
 
+.practice-coach-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+  gap: 22px;
+  margin-bottom: 26px;
+}
+
+.coach-card {
+  display: grid;
+  gap: 16px;
+  border-color: rgba(0, 105, 112, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(240, 243, 255, 0.82)), #fff;
+}
+
+.coach-card.compact {
+  gap: 12px;
+  padding: 18px;
+}
+
+.coach-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.coach-head small,
+.coach-activity small,
+.connected-record-view small {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.coach-head h2 {
+  font: 800 24px/1.15 "Plus Jakarta Sans", sans-serif;
+}
+
+.coach-explain {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid rgba(0, 105, 112, 0.12);
+  border-radius: 14px;
+  background: rgba(93, 216, 226, 0.08);
+}
+
+.coach-explain h3 {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.coach-meta,
+.coach-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.coach-meta span,
+.coach-controls label {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  color: var(--muted);
+  background: #fff;
+  font-size: 12px;
+}
+
+.coach-source summary {
+  font-weight: 900;
+}
+
+.coach-actions,
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coach-actions button,
+.action-row button,
+.learn-workflow {
+  min-height: 38px;
+  border: 1px solid rgba(0, 105, 112, 0.18);
+  border-radius: 10px;
+  color: var(--primary);
+  font-weight: 900;
+  background: #fff;
+}
+
+.coach-actions button:first-child {
+  color: #fff;
+  background: var(--primary);
+}
+
+.learn-workflow {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.coach-activity {
+  display: grid;
+  gap: 14px;
+}
+
+.coach-list {
+  display: grid;
+  gap: 10px;
+}
+
+.coach-list section {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--outline);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.coach-list span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.coach-impact {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid rgba(0, 105, 112, 0.14);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(93, 216, 226, 0.1), rgba(233, 221, 255, 0.32));
+}
+
+.coach-impact strong {
+  color: var(--primary);
+  font: 800 42px/1 "Plus Jakarta Sans", sans-serif;
+}
+
+.connected-record-view {
+  display: grid;
+  gap: 16px;
+}
+
+.record-graph {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 105, 112, 0.12);
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(109, 121, 123, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(109, 121, 123, 0.08) 1px, transparent 1px),
+    #fff;
+  background-size: 42px 42px;
+}
+
+.record-graph::before,
+.record-graph::after {
+  content: "";
+  position: absolute;
+  inset: 22% 18%;
+  border-top: 2px solid rgba(0, 105, 112, 0.18);
+  border-left: 2px solid rgba(132, 85, 239, 0.18);
+  transform: skew(-12deg);
+}
+
+.record-graph button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+  min-width: 132px;
+  min-height: 68px;
+  padding: 10px;
+  border: 1px solid rgba(0, 105, 112, 0.2);
+  border-radius: 14px;
+  color: var(--ink);
+  text-align: left;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 28px rgba(17, 28, 45, 0.08);
+  transform: translate(-50%, -50%);
+}
+
+.record-graph button.active {
+  border-color: rgba(0, 105, 112, 0.58);
+  background: rgba(93, 216, 226, 0.16);
+}
+
+.record-graph span,
+.record-list {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.record-list {
+  display: grid;
+  gap: 7px;
+  padding-left: 18px;
+}
+
+@media (max-width: 1120px) {
+  .practice-coach-grid,
+  .coach-meta,
+  .coach-controls,
+  .coach-list section {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-head {
+    grid-template-columns: auto 1fr;
+  }
+
+  .coach-head .status-stack {
+    grid-column: 1 / -1;
+    align-items: start;
+  }
+}
+
+@media (max-width: 720px) {
+  .record-graph {
+    min-height: auto;
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .record-graph::before,
+  .record-graph::after {
+    display: none;
+  }
+
+  .record-graph button {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+}
+
 .copilot-card {
   display: grid;
   gap: 16px;
