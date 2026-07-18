@@ -1,20 +1,20 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
 const demoJourney = [
-  ['dashboard', 'Practice dashboard'],
-  ['dashboard', "Today's schedule"],
-  ['profile', "Sarah Johnson's patient profile"],
-  ['history', 'Patient timeline'],
-  ['chart', 'Tooth #30 selected'],
-  ['chart', 'Imaging review'],
-  ['profile', 'DentOS Copilot insight'],
-  ['smilelens', 'SmileLens patient explanation'],
-  ['dashboard', 'ClaimAssist documentation draft'],
-  ['patients', 'RecallFlow follow-up'],
-  ['analytics', 'InsightHub performance view'],
-  ['portal', 'Patient portal preview'],
+  ['dashboard', 'Dashboard', "Start with what needs attention first."],
+  ['dashboard', "Today's Schedule", 'Sarah Johnson appears as the 2:00 PM crown evaluation.'],
+  ['profile', 'Patient History', 'Open Sarah Johnson and let the patient story lead.'],
+  ['profile', 'DentOS Copilot', 'Copilot summarizes available history with review controls.'],
+  ['history', 'Clinical Replay', 'Watch the timeline unfold around tooth #30.'],
+  ['chart', 'Tooth #30', 'Select the tooth and connect chart, imaging, and history.'],
+  ['smilelens', 'SmileLens', 'Translate the clinical story into a calm patient explanation.'],
+  ['smilelens', 'Treatment Comparison', 'Show options, estimate, visits, and recovery.'],
+  ['dashboard', 'ClaimAssist', 'Draft documentation remains review-controlled.'],
+  ['patients', 'RecallFlow', 'Schedule follow-up and keep recall work visible.'],
+  ['analytics', 'InsightHub Impact', 'Close with measurable operational impact.'],
+  ['portal', 'Patient Portal', 'Send an editable take-home summary.'],
 ];
 
 const data = {
@@ -274,6 +274,12 @@ function PatientViewToggle({ mode, setMode }) {
 function CopilotInsightCard({ compact = false, onOpenChart, onOpenTimeline }) {
   const [status, setStatus] = useState('AI-assisted observation');
   const [dismissed, setDismissed] = useState(false);
+  const [stage, setStage] = useState(compact ? 5 : 0);
+  useEffect(() => {
+    if (compact || dismissed) return undefined;
+    const timer = window.setInterval(() => setStage((value) => Math.min(value + 1, 5)), 850);
+    return () => window.clearInterval(timer);
+  }, [compact, dismissed]);
   if (dismissed) {
     return (
       <article className="copilot-card dismissed">
@@ -289,20 +295,21 @@ function CopilotInsightCard({ compact = false, onOpenChart, onOpenTimeline }) {
         <div>
           <small>Powered by Nova Intelligence</small>
           <h2>DentOS Copilot Insight</h2>
-          <em>Reviewing patient context</em>
+          <em>{stage < 5 ? 'Reviewing available records...' : 'Ready for clinician review'}</em>
         </div>
         <div className="copilot-state"><Badge tone="aqua">{status}</Badge><ConfidenceBadge /><ReviewRequiredBadge /></div>
       </div>
-      <p className="observation">Sarah has reported sensitivity near tooth #30 during three recent visits. Previous imaging and clinical notes may be helpful during today's evaluation.</p>
-      <section className="record-basis" aria-label="Based on available records">
+      <div className="copilot-progress" aria-label="Copilot review progress"><i style={{ width: `${Math.max(18, stage * 20)}%` }} /></div>
+      {stage >= 1 && <p className="observation">Sarah has reported sensitivity near tooth #30 during three recent visits. Previous imaging and clinical notes may be helpful during today's evaluation.</p>}
+      {stage >= 2 && <section className="record-basis" aria-label="Based on available records">
         <strong>Based on available records</strong>
         <ul>
           {['Clinical notes', 'Prior visit history', 'Existing dental chart entries', 'Previous imaging metadata'].map((item) => <li key={item}>{item}</li>)}
         </ul>
-      </section>
-      <p className="safety-copy">Review recommended before clinical decision-making.</p>
-      <AIProvenancePanel />
-      <div className="copilot-actions">
+      </section>}
+      {stage >= 3 && <p className="safety-copy">Review recommended before clinical decision-making.</p>}
+      {stage >= 4 && <AIProvenancePanel />}
+      {stage >= 5 && <div className="copilot-actions">
         <ScreenButton onClick={onOpenChart}><Icon name="image_search" />Review Imaging</ScreenButton>
         <ScreenButton onClick={onOpenTimeline}><Icon name="timeline" />Open Timeline</ScreenButton>
         <ScreenButton onClick={() => setStatus('Patient-friendly version')}><Icon name="edit_note" />Create Patient Explanation</ScreenButton>
@@ -310,7 +317,7 @@ function CopilotInsightCard({ compact = false, onOpenChart, onOpenTimeline }) {
         <ScreenButton onClick={() => setStatus('Approved')}><Icon name="check_circle" />Approve</ScreenButton>
         <ScreenButton onClick={() => setStatus('Draft')}><Icon name="edit" />Edit</ScreenButton>
         <ScreenButton onClick={() => setDismissed(true)}><Icon name="close" />Dismiss</ScreenButton>
-      </div>
+      </div>}
     </article>
   );
 }
@@ -360,8 +367,9 @@ function DailyBrief({ setScreen }) {
   );
 }
 
-function PatientTimeline({ filter, setFilter, compact = false }) {
+function PatientTimeline({ filter, setFilter, compact = false, replay = false }) {
   const [expanded, setExpanded] = useState(compact ? null : 'Current Visit');
+  const [replayIndex, setReplayIndex] = useState(0);
   const filters = ['All activity', 'Clinical', 'Imaging', 'Treatment', 'Communications', 'Insurance'];
   const visible = data.timeline.filter((event) => {
     if (filter === 'All activity') return true;
@@ -369,10 +377,16 @@ function PatientTimeline({ filter, setFilter, compact = false }) {
     if (filter === 'Communications') return event.category === 'Patient concern';
     return event.category === filter;
   });
+  useEffect(() => {
+    if (!replay) return undefined;
+    setReplayIndex(0);
+    const timer = window.setInterval(() => setReplayIndex((value) => (value + 1) % data.timeline.length), 3200);
+    return () => window.clearInterval(timer);
+  }, [replay]);
   return (
-    <article className={`panel timeline-panel ${compact ? 'compact' : ''}`}>
+    <article className={`panel timeline-panel ${compact ? 'compact' : ''} ${replay ? 'clinical-replay' : ''}`}>
       <div className="panel-title">
-        <div><h2>Patient Timeline</h2><p>Chronological history for {data.patient.name}</p></div>
+        <div><h2>{replay ? 'Clinical Replay' : 'Patient Timeline'}</h2><p>{replay ? 'The patient story unfolds around tooth #30.' : `Chronological history for ${data.patient.name}`}</p></div>
         {compact && <ScreenButton className="text-action">View Full Timeline</ScreenButton>}
       </div>
       {!compact && (
@@ -384,7 +398,7 @@ function PatientTimeline({ filter, setFilter, compact = false }) {
         {visible.slice(0, compact ? 3 : visible.length).map((event, index, list) => (
           <React.Fragment key={`${event.date}-${event.title}`}>
             {!compact && (index === 0 || event.year !== list[index - 1].year) && <li className="year-separator">{event.year}</li>}
-            <TimelineEvent event={event} expanded={expanded === event.date} onToggle={() => setExpanded(expanded === event.date ? null : event.date)} />
+            <TimelineEvent event={event} active={replay && index === replayIndex} expanded={expanded === event.date || (replay && index === replayIndex)} onToggle={() => setExpanded(expanded === event.date ? null : event.date)} />
           </React.Fragment>
         ))}
       </ol>
@@ -392,9 +406,9 @@ function PatientTimeline({ filter, setFilter, compact = false }) {
   );
 }
 
-function TimelineEvent({ event, expanded, onToggle }) {
+function TimelineEvent({ event, expanded, active = false, onToggle }) {
   return (
-    <li className={`timeline-event ${expanded ? 'expanded' : ''}`}>
+    <li className={`timeline-event ${expanded ? 'expanded' : ''} ${active ? 'active-replay' : ''}`}>
       <span className="timeline-icon"><Icon name={event.icon} /></span>
       <div>
         <ScreenButton className="timeline-main" onClick={onToggle} aria-expanded={expanded}>
@@ -482,7 +496,7 @@ function MobileNav({ screen, setScreen }) {
 
 function PresentationDemoControls({ active, step, setStep, exitDemo, setScreen, setProfileTab }) {
   if (!active) return null;
-  const [, title] = demoJourney[step];
+  const [, title, note] = demoJourney[step];
   const move = (nextStep) => {
     const bounded = Math.max(0, Math.min(demoJourney.length - 1, nextStep));
     const [target] = demoJourney[bounded];
@@ -494,9 +508,29 @@ function PresentationDemoControls({ active, step, setStep, exitDemo, setScreen, 
   return (
     <section className="demo-controls" aria-label="Presentation demo controls">
       <ScreenButton onClick={() => move(step - 1)} disabled={step === 0}><Icon name="chevron_left" />Previous</ScreenButton>
-      <strong>{step + 1}/{demoJourney.length}: {title}</strong>
+      <div><strong>Step {step + 1} of {demoJourney.length}</strong><span>Current Focus: {title}</span><em>{note}</em></div>
       <ScreenButton onClick={() => move(step + 1)} disabled={step === demoJourney.length - 1}>Next<Icon name="chevron_right" /></ScreenButton>
       <ScreenButton onClick={exitDemo}>Exit Demo</ScreenButton>
+    </section>
+  );
+}
+
+function FloatingCopilot({ setScreen }) {
+  const [open, setOpen] = useState(false);
+  const actions = [
+    ['Summarize Patient', 'profile'],
+    ['Review Tooth', 'chart'],
+    ['Explain Treatment', 'smilelens'],
+    ['Generate Notes', 'copilot'],
+    ['Patient Version', 'smilelens'],
+    ['Insurance Draft', 'dashboard'],
+    ['Find Recall Patients', 'patients'],
+    ['Review Sources', 'copilot'],
+  ];
+  return (
+    <section className={`floating-copilot ${open ? 'open' : ''}`}>
+      {open && <div className="floating-panel"><div><strong>DentOS Copilot</strong><p>How can I help today?</p></div>{actions.map(([label, target]) => <ScreenButton key={label} onClick={() => { setScreen(target); setOpen(false); }}>{label}</ScreenButton>)}</div>}
+      <ScreenButton className="floating-ai" onClick={() => setOpen(!open)} aria-label="Open DentOS Copilot"><Icon name="auto_awesome" fill /></ScreenButton>
     </section>
   );
 }
@@ -507,7 +541,7 @@ function Shell({ screen, setScreen, startDemo, demoProps, children }) {
       <Sidebar screen={screen} setScreen={setScreen} />
       <TopBar setScreen={setScreen} startDemo={startDemo} />
       <main className={`content ${demoProps?.active ? 'presentation-mode' : ''}`}>{children}</main>
-      <ScreenButton className="floating-ai" onClick={() => setScreen('copilot')} aria-label="Open DentOS Copilot"><Icon name="auto_awesome" fill /></ScreenButton>
+      <FloatingCopilot setScreen={setScreen} />
       <MobileNav screen={screen} setScreen={setScreen} />
       <PresentationDemoControls {...demoProps} setScreen={setScreen} />
     </>
@@ -564,6 +598,14 @@ function Dashboard(props) {
       <section className="attention-grid">
         <DailyBrief setScreen={setScreen} />
         <article className="panel health-panel"><h2>Practice Health</h2><div className="gauge"><span>92</span><small>Excellent</small></div><p>Strong confirmation rate and clean schedule flow.</p></article>
+      </section>
+      <section className="priority-strip">
+        {[
+          ['flag', "Today's Priorities", 'Sarah Johnson, authorization review, recall outreach'],
+          ['group', "Today's Patients", '18 scheduled, 16 confirmed'],
+          ['warning', "Today's Risks", '1 cancellation risk, 1 medical alert'],
+          ['trending_up', "Today's Opportunities", 'Fill one 45-minute opening'],
+        ].map(([icon, title, text]) => <article className="panel" key={title}><Icon name={icon} /><div><h2>{title}</h2><p>{text}</p></div></article>)}
       </section>
       <section className="metric-grid">{data.metrics.map((metric) => <LiveMetricCard metric={metric} key={metric.label} />)}</section>
       <section className="dashboard-focus-grid">
@@ -638,7 +680,7 @@ function Profile({ setScreen, shellProps, profileTab, setProfileTab }) {
       </section>
       <nav className="tabs" role="tablist" aria-label="Patient profile tabs">{['Overview', 'History', 'Clinical', 'Imaging', 'Treatment', 'Financial', 'Files', 'Messages'].map((tab) => <ScreenButton aria-selected={profileTab === tab} className={profileTab === tab ? 'active' : ''} key={tab} onClick={() => setProfileTab(tab)} role="tab">{tab}</ScreenButton>)}</nav>
       {profileTab === 'History' ? (
-        <PatientTimeline filter={timelineFilter} setFilter={setTimelineFilter} />
+        <PatientTimeline filter={timelineFilter} setFilter={setTimelineFilter} replay />
       ) : (
         <>
           <section className="quick-metrics">
@@ -688,7 +730,7 @@ function InfoPanel({ title, icon, items, alert = false }) {
 }
 
 function DentalChartPreview({ setScreen }) {
-  return <article className="panel odontogram-preview"><div className="panel-title"><h2>Digital Dental Chart</h2><ScreenButton onClick={() => setScreen('chart')}>Open Chart</ScreenButton></div><div className="teeth-simple">{[1, 2, 3, '...', 16, 32, 31, 30, '...', 17].map((tooth) => <ScreenButton className={tooth === 30 ? 'under-review' : tooth === 3 ? 'filled' : ''} key={`${tooth}`}>{tooth}</ScreenButton>)}</div></article>;
+  return <article className="panel odontogram-preview"><div className="panel-title"><h2>Digital Dental Chart</h2><ScreenButton onClick={() => setScreen('chart')}>Open Chart</ScreenButton></div><div className="teeth-simple">{[1, 2, 3, '...', 16, 32, 31, 30, '...', 17].map((tooth, index) => <ScreenButton className={tooth === 30 ? 'under-review' : tooth === 3 ? 'filled' : ''} key={`${tooth}-${index}`}>{tooth}</ScreenButton>)}</div></article>;
 }
 
 function SelectedToothPanel({ setScreen }) {
@@ -727,7 +769,7 @@ function ToothVisualization() {
   const [zoom, setZoom] = useState(1);
   const [rotated, setRotated] = useState(false);
   return (
-    <article className="panel tooth-visualization">
+    <article className="panel tooth-visualization cinematic-tooth">
       <div className="panel-title"><div><h2>Tooth #30 Visualization</h2><p>Interactive mock component ready for future 3D integration</p></div><PatientViewToggle mode={view} setMode={setView} /></div>
       <div className={`tooth-stage ${rotated ? 'rotated' : ''}`} aria-label="3D-style selected tooth visualization">
         <div className="model-shell" style={{ transform: `scale(${zoom}) rotateY(${rotated ? 28 : -14}deg) rotateX(8deg)` }}>
@@ -736,6 +778,7 @@ function ToothVisualization() {
           <span className="model-root two" />
           <i className="marker marker-one">Existing chart entry</i>
           <i className="marker marker-two">Treatment area under review</i>
+          <i className="focus-ring" />
         </div>
         <aside>
           <strong>{view === 'clinician' ? 'Clinician overlay' : 'Patient view overlay'}</strong>
@@ -777,7 +820,7 @@ function Tooth({ tooth, selected = false }) {
 function InsightHub({ compact = false, setScreen }) {
   return (
     <article className={`panel insight-hub ${compact ? 'compact' : ''}`}>
-      <div className="panel-title"><div><h2>InsightHub Analytics</h2><p>Actionable practice trends with careful, non-causal language.</p></div></div>
+      <div className="panel-title"><div><h2>InsightHub Analytics</h2><p>Executive-ready stories that answer: so what?</p></div></div>
       <div className="insight-grid">{data.analytics.map(([icon, title, metric, explanation, action, module]) => <ActionableInsightCard action={action} explanation={explanation} icon={icon} key={title} metric={metric} module={module} setScreen={setScreen} title={title} />)}</div>
     </article>
   );
@@ -801,14 +844,19 @@ function SmileLens({ setScreen, shellProps }) {
   const [viewMode, setViewMode] = useState('patient');
   return (
     <Shell screen="smilelens" setScreen={setScreen} {...shellProps}>
-      <section className="smilelens-hero panel">
+      <section className="smilelens-hero panel vision-layout">
         <div>
           <Badge tone="lavender">SmileLens</Badge>
           <h1>Explain treatment options without overwhelming the patient.</h1>
           <p>Your dentist is reviewing tooth #30 and may discuss options after evaluating imaging, symptoms, and the existing chart entry.</p>
           <div className="smilelens-actions"><ScreenButton><Icon name="download" />Download Summary</ScreenButton><ScreenButton><Icon name="mail" />Email Patient</ScreenButton><ScreenButton><Icon name="compare_arrows" />Compare Options</ScreenButton></div>
         </div>
-        <ToothVisualization />
+        <div className="smilelens-stage">
+          <ToothVisualization />
+          <div className="annotation-layers">
+            {['Clinical Notes', 'Imaging', 'History', 'Treatment Consideration', 'Patient Explanation'].map((item, index) => <span key={item} style={{ animationDelay: `${index * 240}ms` }}>{item}</span>)}
+          </div>
+        </div>
       </section>
       <section className="smilelens-grid">
         <article className="panel treatment-comparison">
